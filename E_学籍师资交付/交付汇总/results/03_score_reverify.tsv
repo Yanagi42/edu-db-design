@@ -1,0 +1,97 @@
+test_case
+1 学生学期单科成绩（S001，2026-1，C006）
+student_id	term_id	course_id	course_name	score_value	score_status
+S001	2026-1	C006	分布式系统导论	76.00	已发布
+test_case
+2 教师申请并经教务员审批修改本人教学班成绩
+request_id	old_value	new_value	status	score_value	verification
+1	76.00	77.00	已通过	77.00	PASS
+test_case
+3 某教师某学期课程全部有效修读学生成绩（含未录入）
+student_id	student_name	offering_id	score_value	exam_status	score_status
+S001	张宇轩	O010	77.00	正常	已发布
+S002	王嘉豪	O010	93.00	正常	已发布
+S003	李欣怡	O010	NULL	缓考	已发布
+S004	赵明远	O010	71.00	正常	已发布
+S005	陈浩宇	O010	88.00	正常	已发布
+S006	刘梦瑶	O010	49.00	正常	已发布
+test_case
+4 学生某学期所有课程成绩（未发布不显示分数）
+student_id	term_id	course_name	credit	visible_score	progress
+S001	2026-1	分布式系统导论	2.5	77.00	已发布
+S001	2026-1	云原生与微服务架构	2.0	83.00	已发布
+test_case
+5 T001/O010 成绩分布；缓考单列
+roster_size	numeric_count	special_count	bucket_0_59	bucket_60_69	bucket_70_79	bucket_80_89	bucket_90_100	pass_rate_pct
+6	5	1	1	0	2	1	1	80.00
+test_case
+6 MAJ01/2023 全部历史不及格修读记录
+student_id	student_name	term_id	course_id	course_name	credit	score_value
+S002	王嘉豪	2025-2	C004	操作系统	4.0	51.00
+S005	陈浩宇	2025-2	C004	操作系统	4.0	46.00
+S006	刘梦瑶	2025-2	C003	数据库系统原理	3.5	56.00
+S006	刘梦瑶	2026-1	C006	分布式系统导论	2.5	49.00
+S009	周欣怡	2025-2	C003	数据库系统原理	3.5	51.00
+S009	周欣怡	2025-2	C004	操作系统	4.0	58.00
+test_case
+7 S001 至今未通过课程学分，按课程去重
+outstanding_failed_credits
+0.0
+test_case
+8 毕业年级每人已获专业选修学分（零值保留）
+student_id	student_name	earned_elective_credits	required_elective_credits
+S001	张宇轩	4.5	12.0
+S002	王嘉豪	4.5	12.0
+S003	李欣怡	2.0	12.0
+S004	赵明远	2.5	12.0
+S005	陈浩宇	2.5	12.0
+S006	刘梦瑶	0.0	12.0
+S007	杨宇轩	0.0	12.0
+S008	黄嘉豪	0.0	12.0
+S009	周欣怡	0.0	12.0
+S010	吴明远	0.0	12.0
+S021	陈欣怡	0.0	12.0
+S022	刘明远	0.0	12.0
+S023	杨浩宇	0.0	12.0
+S024	黄梦瑶	0.0	12.0
+S025	周宇轩	0.0	12.0
+S026	吴嘉豪	0.0	12.0
+S027	徐欣怡	0.0	12.0
+S028	孙明远	0.0	12.0
+S029	胡浩宇	0.0	12.0
+S030	朱梦瑶	0.0	12.0
+S041	周浩宇	0.0	10.0
+S042	吴梦瑶	2.5	10.0
+S043	徐宇轩	2.5	10.0
+S044	孙嘉豪	2.5	10.0
+S045	胡欣怡	2.5	10.0
+S046	朱明远	0.0	10.0
+S047	高浩宇	0.0	10.0
+S048	林梦瑶	0.0	10.0
+S049	张宇轩	0.0	10.0
+S050	王嘉豪	0.0	10.0
+test_case
+额外：CLS01 2026-1 班级成绩排名（完整且已发布的数值成绩）
+student_id	student_name	valid_average	class_rank	ranking_status
+S002	王嘉豪	96.11	1	参评
+S005	陈浩宇	88.00	2	参评
+S001	张宇轩	79.67	3	参评
+S004	赵明远	71.00	4	参评
+S006	刘梦瑶	49.00	5	参评
+S003	李欣怡	NULL	NULL	成绩未齐或特殊状态
+S007	杨宇轩	NULL	NULL	无修读
+S008	黄嘉豪	NULL	NULL	无修读
+S009	周欣怡	NULL	NULL	无修读
+S010	吴明远	NULL	NULL	无修读
+test_case
+9 直接写入 101 分须被 CHECK 拦截
+mysql_errno	verification
+3819	PASS
+test_case
+10 可选：审批更新成绩后异常，事务回滚且申请仍待审
+request_id	status	score_value	before_value	mysql_errno	verification
+2	待审核	77.00	77.00	1644	PASS
+test_case
+额外：申请查卷与核查流程
+recheck_id	status	conclusion
+1	已办结	复核无须更改
