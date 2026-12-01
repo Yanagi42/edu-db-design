@@ -1,0 +1,113 @@
+section_title
+=== [测试项 1] 教师调课申请与审批同步更新排课 ===
+schedule_id	offering_id	course_name	term_id	teacher_id	teacher_name	classroom_id	room_loc	time_slot
+7	O010	分布式系统导论	2026-1	T001	王建国	R004	教三楼308	第1-16周(全) 周2 第5-6节
+change_id	schedule_id	change_type	approval_status	original_plan	target_plan	reason
+6	7	调课	待审核	第1-16周(全) 周2 5-6节 / R004 / T001	第2-16周(全) 周5 1-2节 / R008 / T002	参加国际数据库学术会议出差，申请调至周五1-2节教二楼205并由李明华副教授合讲代课
+change_id	approval_status	reviewer	review_time	review_comment	schedule_id	current_teacher	teacher_name	current_room	current_loc	current_time_slot
+6	已通过	ADM01	2026-12-01 14:38:42	已核验目标教室、教师与学生课表无冲突，批准调课	7	T002	李明华	R008	教二楼205	第2-16周(全) 周5 第1-2节
+section_title
+=== [测试项 2] 查询学生 S011 在 2026-1 学期的个人课表 ===
+student_id	student_name	term_id	course_id	course_name	course_type	credit	teacher_name	classroom_location	start_week	end_week	week_type	day_of_week	start_section	end_section
+S011	徐浩宇	2026-1	C003	数据库系统原理	必修	3.5	王建国	教三楼-301	1	16	全	1	1	2
+S011	徐浩宇	2026-1	C004	操作系统	必修	4.0	张志远	教三楼-302	1	16	全	2	1	2
+S011	徐浩宇	2026-1	C003	数据库系统原理	必修	3.5	李明华	教三楼-301	1	16	全	3	3	4
+S011	徐浩宇	2026-1	C004	操作系统	必修	4.0	张志远	教三楼-302	1	16	全	4	3	4
+S011	徐浩宇	2026-1	C015	科技论文写作与学术规范	公选	1.5	孙文博	教三楼-312	1	8	单	4	7	8
+S011	徐浩宇	2026-1	C014	互联网产品设计与创新	公选	2.0	何雪梅	教四楼-405	1	12	全	5	5	6
+section_title
+=== [测试项 3] 查询教师 T002 在 2026-1 学期的授课课表 ===
+teacher_id	teacher_name	title	term_id	offering_id	course_id	course_name	target_class	classroom_location	start_week	end_week	week_type	day_of_week	start_section	end_section
+T002	李明华	副教授	2026-1	O007	C003	数据库系统原理	计科2024-1班	教三楼-301	1	16	全	3	3	4
+T002	李明华	副教授	2026-1	O011	C007	云原生与微服务架构	全校/专业选修	教二楼-201	1	12	全	3	7	8
+T002	李明华	副教授	2026-1	O010	C006	分布式系统导论	全校/专业选修	教二楼-205	2	16	全	5	1	2
+section_title
+=== [测试项 4] 查询行政班级 CLS02 在 2026-1 学期的班级课表 ===
+admin_class_id	class_name	term_id	offering_id	course_id	course_name	credit	teacher_name	classroom_location	start_week	end_week	week_type	day_of_week	start_section	end_section
+CLS02	计科2024-1班	2026-1	O007	C003	数据库系统原理	3.5	王建国	教三楼-301	1	16	全	1	1	2
+CLS02	计科2024-1班	2026-1	O008	C004	操作系统	4.0	张志远	教三楼-302	1	16	全	2	1	2
+CLS02	计科2024-1班	2026-1	O007	C003	数据库系统原理	3.5	李明华	教三楼-301	1	16	全	3	3	4
+CLS02	计科2024-1班	2026-1	O008	C004	操作系统	4.0	张志远	教三楼-302	1	16	全	4	3	4
+section_title
+=== [测试项 5] 查询教室 R001 在 2026-1 学期的教室课表 ===
+classroom_id	classroom_location	capacity	is_multimedia	term_id	offering_id	course_name	teacher_name	start_week	end_week	week_type	day_of_week	start_section	end_section
+R001	教三楼-301	80	1	2026-1	O007	数据库系统原理	王建国	1	16	全	1	1	2
+R001	教三楼-301	80	1	2026-1	O007	数据库系统原理	李明华	1	16	全	3	3	4
+section_title
+=== [测试项 6] 教师 T001 查询所开选修课 O010（分布式系统导论）选课名单 ===
+teacher_id	teacher_name	teacher_role	offering_id	course_name	course_type	student_id	student_name	gender	grade	major_name	class_name	enroll_time
+T001	王建国	主讲	O010	分布式系统导论	专业选修	S001	张宇轩	男	2023	计算机科学与技术	计科2023-1班	2026-09-02 14:00:00
+T001	王建国	主讲	O010	分布式系统导论	专业选修	S002	王嘉豪	男	2023	计算机科学与技术	计科2023-1班	2026-09-02 14:02:00
+T001	王建国	主讲	O010	分布式系统导论	专业选修	S003	李欣怡	女	2023	计算机科学与技术	计科2023-1班	2026-09-02 14:05:00
+T001	王建国	主讲	O010	分布式系统导论	专业选修	S004	赵明远	男	2023	计算机科学与技术	计科2023-1班	2026-09-02 14:08:00
+T001	王建国	主讲	O010	分布式系统导论	专业选修	S005	陈浩宇	男	2023	计算机科学与技术	计科2023-1班	2026-09-02 14:10:00
+T001	王建国	主讲	O010	分布式系统导论	专业选修	S006	刘梦瑶	女	2023	计算机科学与技术	计科2023-1班	2026-09-02 14:15:00
+section_title
+=== [测试项 7] 教务员排课合法插入与多维冲突校验 ===
+test_case	actual_outcome	mysql_errno	db_message	rows_before	rows_after
+7a-合法排课(O012/T006/R004/周四5-6节)	允许写入	0	无异常（写入成功）	15	16
+test_case	actual_outcome	mysql_errno	db_message	rows_before	rows_after
+7b-教室容量不足拦截(R007容量30<50)	已被数据库拦截	1644	排课失败：教室容纳人数小于教学班额定容量	16	16
+test_case	actual_outcome	mysql_errno	db_message	rows_before	rows_after
+7c-非多媒体教室拦截(R006不支持多媒体)	已被数据库拦截	1644	排课失败：教学班要求多媒体设备，目标教室不支持多媒体	16	16
+test_case	actual_outcome	mysql_errno	db_message	rows_before	rows_after
+7d-教师时间冲突拦截(T006周四5-6节冲突)	已被数据库拦截	1644	排课失败：授课教师在该时间段已有其他排课冲突	16	16
+test_case	actual_outcome	mysql_errno	db_message	rows_before	rows_after
+7e-班级学生时间冲突拦截(CLS02周一1-2节冲突)	已被数据库拦截	1644	排课失败：目标行政班级在该时间段已有其他课程安排	16	16
+test_case	actual_outcome	mysql_errno	db_message	rows_before	rows_after
+7f-维修中教室拦截(R016维修中)	已被数据库拦截	1644	排课失败：目标教室当前处于维修或停用状态	16	16
+schedule_id	offering_id	course_name	teacher_id	classroom_id	start_week	end_week	week_type	day_of_week	start_section	end_section
+16	O012	大数据存储与计算	T006	R004	1	16	全	4	5	6
+section_title
+=== [测试项 8] 教务员统计 2026-1 学期全校课程开课情况 ===
+college_name	course_id	course_name	course_type	credit	offering_count	total_capacity	total_enrolled	fill_rate	active_schedule_slots	teachers
+人工智能学院	C012	大语言模型原理与应用	专业选修	2.0	1	60	6	10.0%	1	黄启明、林若汐
+信息与通信工程学院	C010	现代移动通信技术	专业选修	2.5	1	50	5	10.0%	2	周立新、吴海燕
+经济管理学院	C013	信息系统分析与设计	必修	3.0	1	60	7	11.7%	1	郭宏伟
+经济管理学院	C014	互联网产品设计与创新	公选	2.0	1	80	5	6.3%	1	何雪梅
+计算机学院	C003	数据库系统原理	必修	3.5	2	120	15	12.5%	3	王建国、李明华、赵静怡
+计算机学院	C004	操作系统	必修	4.0	1	60	10	16.7%	2	张志远
+计算机学院	C005	计算机网络	必修	3.5	1	60	10	16.7%	2	陈晓峰、赵静怡
+计算机学院	C006	分布式系统导论	专业选修	2.5	1	40	6	15.0%	1	王建国、李明华
+计算机学院	C007	云原生与微服务架构	专业选修	2.0	1	3	3	100.0%	1	李明华
+计算机学院	C008	大数据存储与计算	专业选修	2.0	1	50	0	0.0%	1	刘浩然
+计算机学院	C015	科技论文写作与学术规范	公选	1.5	1	60	3	5.0%	1	孙文博
+section_title
+=== [测试项 9] 学生选修课程（合法选课 + 超容量/先修/时间冲突拦截） ===
+test_case	student_id	offering_id	actual_outcome	mysql_errno	db_message	capacity	enrolled_before	enrolled_after
+9a-合法选课(S007选O010)	S007	O010	选课成功	0	无异常（选课成功）	40	6	7
+test_case	student_id	offering_id	actual_outcome	mysql_errno	db_message	capacity	enrolled_before	enrolled_after
+9b-超容量拦截(S004选已满班O011)	S004	O011	已被数据库拦截	1644	选课失败：该教学班人数已满，超过容量上限	3	3	3
+test_case	student_id	offering_id	actual_outcome	mysql_errno	db_message	capacity	enrolled_before	enrolled_after
+9c-先修课不足拦截(S071未修C004选O010)	S071	O010	已被数据库拦截	1644	选课失败：未完成该课程要求的先修课程	40	7	7
+test_case	student_id	offering_id	actual_outcome	mysql_errno	db_message	capacity	enrolled_before	enrolled_after
+9d-学生课表时间冲突拦截(S011选周一1-2节O015)	S011	O015	已被数据库拦截	1644	选课失败：该教学班上课时间与学生已有课表冲突	60	7	7
+offering_id	course_name	capacity	enrolled_count	verified_actual_cnt
+O010	分布式系统导论	40	7	7
+O011	云原生与微服务架构	3	3	3
+section_title
+=== [测试项 10] 教务员统计 COL01（计算机学院）全体教师 2026-1 学期调课情况 ===
+college_name	teacher_id	teacher_name	title	total_requests	adjust_count	suspend_count	approved_count	pending_count	rejected_count
+计算机学院	T001	王建国	教授	2	2	0	2	0	0
+计算机学院	T003	张志远	教授	1	1	0	1	0	0
+计算机学院	T004	陈晓峰	副教授	1	0	1	0	0	1
+计算机学院	T005	赵静怡	讲师	1	1	0	0	1	0
+计算机学院	T002	李明华	副教授	0	0	0	0	0	0
+计算机学院	T006	刘浩然	讲师	0	0	0	0	0	0
+计算机学院	T007	孙文博	助教	0	0	0	0	0	0
+change_id	teacher_id	teacher_name	change_type	approval_status	orig_classroom_id	new_classroom_id	reason	apply_time
+1	T001	王建国	调课	已通过	R004	R001	选课及旁听人数较多，申请由教三楼308更换至大容量多媒体教室教三楼301	2026-09-05 10:00:00
+2	T003	张志远	调课	已通过	R004	R002	参加国家自然科学基金答辩，申请由周五3-4节R004调至周二1-2节R002	2026-09-06 09:30:00
+3	T004	陈晓峰	停课	已驳回	R003	NULL	因临时出差申请第4周停课一次	2026-09-08 11:15:00
+4	T005	赵静怡	调课	待审核	R003	R008	申请由主讲教师陈晓峰代授部分章节	2026-09-10 08:45:00
+6	T001	王建国	调课	已通过	R004	R008	参加国际数据库学术会议出差，申请调至周五1-2节教二楼205并由李明华副教授合讲代课	2026-12-01 14:38:42
+section_title
+=== [测试项 11] 异常拦截：新增排课记录与同时间教室已有课程冲突 ===
+test_case	actual_outcome	mysql_errno	db_message	rows_before	rows_after
+测试项11-同时间教室冲突拦截(R001周一1-2节已被O007占用)	已被数据库拦截	1644	排课失败：目标教室在该时间段已有其他课程安排	16	16
+schedule_id	offering_id	teacher_id	classroom_id	start_week	end_week	day_of_week	start_section	end_section
+1	O007	T001	R001	1	16	1	1	2
+section_title
+=== [测试项 12] 可选加分项：排课事务部分写入后遇冲突触发 ROLLBACK 验证 ===
+test_case	before_tx_count	mid_tx_after_step1_count	step2_error_no	step2_conflict_error	after_rollback_count	step1_dirty_rows_remaining	verification_result
+测试项12：排课双时段原子事务失败回滚演示	1	2	1644	排课失败：目标教室在该时间段已有其他课程安排	1	0	PASS（整笔事务已原子回滚，零脏数据）

@@ -1,0 +1,133 @@
+test_case	result
+ES01 待审申请不改变学生状态	PASS
+test_case	result
+ES02 同学生重复待审拒绝	PASS
+test_case	actual_error
+ES02 同学生重复待审拒绝	ES_PENDING: 已有待审核学籍申请
+test_case	result
+ES03 学籍资格校验拒绝休学	PASS
+test_case	actual_error
+ES03 学籍资格校验拒绝休学	ES_STUDENT: 学生不存在或学籍状态不可参加
+test_case	result
+ES04 A选课入口识别休学	PASS
+test_case	actual_error
+ES04 A选课入口识别休学	选课失败：当前学籍状态不允许选课
+test_case	result
+ES05 复学通过且审批留痕	PASS
+test_case	result
+ES06 休学复学不改变在籍人数	PASS
+test_case	result
+ES07 禁止重复审批	PASS
+test_case	actual_error
+ES07 禁止重复审批	ES_REVIEWED: 学籍申请已处理
+test_case	result
+ES08 休学审批同步资格	PASS
+test_case	result
+ES09 不合法转班拒绝	PASS
+test_case	actual_error
+ES09 不合法转班拒绝	ES_TARGET: 目标班专业或年级不符合异动类型
+test_case	result
+ES10 转专业同步学院专业班级年级	PASS
+test_case	result
+ES11 两班在籍计数原子维护	PASS
+test_case	result
+ES12 留级年级和毕业标志更新	PASS
+test_case	result
+ES13 驳回不改变主数据	PASS
+test_case	result
+ES14 终止学籍减少在籍人数	PASS
+test_case	result
+ES15 终止学籍不可直接复学	PASS
+test_case	actual_error
+ES15 终止学籍不可直接复学	ES_TRANSITION: 学生不存在或已终止学籍
+test_case	result
+ES16 班级冗余计数一致	PASS
+test_case	result
+ES17 学生与家庭统计口径一致	PASS
+test_case	result
+ES18 无效教师不可参与	PASS
+test_case	actual_error
+ES18 无效教师不可参与	ES_TEACHER: 教师不存在或非在职
+test_case	result
+ES19 教师职称审批同步	PASS
+test_case	result
+ES20 教师重复审批拒绝	PASS
+test_case	actual_error
+ES20 教师重复审批拒绝	ES_REVIEWED: 教师申请已处理
+test_case	result
+ES21 授课未交接不得退休	PASS
+test_case	actual_error
+ES21 授课未交接不得退休	ES_TEACHING: 尚有未结束授课任务，须先交接
+test_case	result
+ES22 教师审批失败回滚	PASS
+test_case	result
+ES23 在职师资按职称与年龄可核对	PASS
+test_case	result
+ES24 毕业学分不足或接口未接入	PASS
+test_case	actual_error
+ES24 毕业学分不足或接口未接入	ES_GRAD: 专业选修学分未达标或成绩接口未接入
+test_case	result
+ES25 毕业拒绝未污染学籍	PASS
+test_case	result
+ES26 旧学籍申请不可覆盖新状态	PASS
+test_case	actual_error
+ES26 旧学籍申请不可覆盖新状态	ES_STALE: 学籍已变化，请驳回旧申请后重新提交
+test_case	result
+ES27 旧学籍申请失败后保持待审	PASS
+test_case	result
+ES28 旧教师申请不可覆盖新职称	PASS
+test_case	actual_error
+ES28 旧教师申请不可覆盖新职称	ES_STALE: 教师信息已改变，请重新申请
+test_case	result
+ES29 旧教师申请失败后保持待审	PASS
+admin_class_id	stored_count	actual_count	is_consistent
+CLS01	9	9	1
+CLS02	11	11	1
+CLS03	10	10	1
+CLS04	10	10	1
+CLS05	10	10	1
+CLS06	10	10	1
+CLS07	10	10	1
+CLS08	9	9	1
+college_id	title	teacher_count
+COL01	教授	2
+COL01	副教授	2
+COL01	讲师	2
+COL01	助教	1
+COL02	教授	1
+COL02	副教授	1
+COL02	讲师	1
+COL02	助教	1
+COL03	教授	1
+COL03	副教授	1
+COL03	讲师	1
+COL03	助教	1
+COL04	教授	1
+COL04	副教授	2
+college_id	age_band	teacher_count
+COL01	30-39岁	3
+COL01	40-49岁	3
+COL01	50-59岁	1
+COL02	30-39岁	2
+COL02	40-49岁	1
+COL02	50-59岁	1
+COL03	30-39岁	1
+COL03	30岁以下	1
+COL03	40-49岁	2
+COL04	30-39岁	1
+COL04	40-49岁	1
+COL04	50-59岁	1
+request_id	student_id	change_type	approval_status	result_status	result_class_id
+ESS001	S078	复学	已通过	复学	CLS08
+ESS002	S001	毕业	待审核	NULL	NULL
+EST_REJECT	S080	退学	已驳回	NULL	NULL
+EST_REPEAT	S002	留级	已通过	留级	CLS02
+EST_RESTORE	S031	转专业	已通过	在读	CLS04
+EST_STALE_S	S079	休学	已驳回	NULL	NULL
+EST_SUSPEND	S078	休学	已通过	休学	CLS08
+EST_TRANSFER	S031	转专业	已通过	在读	CLS06
+EST_WITHDRAW	S080	退学	已通过	退学	CLS08
+request_id	teacher_id	old_title	new_title	old_status	new_status	approval_status
+EST_STALE_T	T018	副教授	教授	在职	在职	已驳回
+EST_TEACHING	T001	教授	教授	在职	退休	已驳回
+EST001	T018	讲师	副教授	在职	在职	已通过

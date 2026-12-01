@@ -1,0 +1,46 @@
+test_case	result
+ESI01 B学分接口真实种子数据	PASS
+test_case	result
+ESI02 毕业年级零学分学生仍有行	PASS
+test_case	result
+ESI03 C缓考待审可读取	PASS
+test_case	result
+ESI04 C当前监考任务可读取	PASS
+test_case	result
+ESI05 监考未交接不可退休	PASS
+test_case	actual_error
+ESI05 监考未交接不可退休	ES_EXAM: 尚有未结束考试任务或考试接口未接入
+test_case	result
+ESI06 C借用接口识别休学	PASS
+test_case	actual_error
+ESI06 C借用接口识别休学	ER_APPLICANT: 学生不存在或学籍状态不可申请
+test_case	result
+ESI07 无任务教师退休后退出在职名单	PASS
+test_case	result
+ESI08 退休师资资格拦截	PASS
+test_case	actual_error
+ESI08 退休师资资格拦截	ES_TEACHER: 教师不存在或非在职
+test_case	result
+ESI09 重修去重且草稿不计学分	PASS
+test_case	result
+ESI10 已发布及格学分达标	PASS
+test_case	result
+ESI11 未确认其他毕业条件拒绝	PASS
+test_case	actual_error
+ESI11 未确认其他毕业条件拒绝	ES_GRAD: 教务员尚未确认其他毕业要求
+test_case	result
+ESI12 毕业审批状态与快照正确	PASS
+test_case	result
+ESI13 毕业扣减在籍人数并保留历史	PASS
+test_case	result
+ESI14 服务不暴露家庭和联系方式	PASS
+student_id	student_name	admin_class_id	major_id	college_id	grade	enrollment_status	status_eligible	required_elective_credits	earned_elective_credits	missing_elective_credits	elective_eligible
+ES_TEST_GRAD	E验收学生	CLS01	MAJ01	COL01	2023	已毕业	0	12.0	12.0	0.0	0
+S001	张宇轩	CLS01	MAJ01	COL01	2023	在读	1	12.0	4.5	7.5	0
+student_id	course_id	credit
+ES_TEST_GRAD	ES_TEST_C1	6.0
+ES_TEST_GRAD	ES_TEST_C2	6.0
+teacher_id	exam_id	term_id	offering_id	is_invigilator	is_instructor
+T010	ERX005	2026-1	O013	1	0
+student_id	exam_id	term_id	offering_id
+S012	ERX002	2026-1	O008

@@ -1,0 +1,434 @@
+{
+  "mysql_version": "C:\\Program Files\\MySQL\\MySQL Server 8.0\\bin\\mysqld.exe  Ver 8.0.43 for Win64 on x86_64 (MySQL Community Server - GPL)",
+  "date": "2026-12-01 14:39:24 +08:00",
+  "isolated_networking": "Windows shared memory; TCP disabled",
+  "successful": true,
+  "d_directory_present": false,
+  "other_members_reverified": true,
+  "optimization_requested": true,
+  "steps": [
+    {
+      "suite": "E-core",
+      "script": "reset_test_database.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "E-core",
+      "script": "01_base_ddl.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "E-core",
+      "script": "01_base_seed.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "E-core",
+      "script": "02_course_ddl.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "E-core",
+      "script": "02_course_seed.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "E-core",
+      "script": "06_status_teacher_ddl.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "E-core",
+      "script": "06_status_teacher_seed.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "E-core",
+      "script": "06_status_teacher_test.sql",
+      "exit_code": 0,
+      "pass_rows": 29,
+      "expected_pass": 29,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "E-integrated",
+      "script": "reset_test_database.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "E-integrated",
+      "script": "01_base_ddl.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "E-integrated",
+      "script": "01_base_seed.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "E-integrated",
+      "script": "02_course_ddl.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "E-integrated",
+      "script": "02_course_seed.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "E-integrated",
+      "script": "03_score_ddl.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "E-integrated",
+      "script": "03_score_seed.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "E-integrated",
+      "script": "04_exam_room_ddl.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "E-integrated",
+      "script": "04_exam_room_seed.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "E-integrated",
+      "script": "06_status_teacher_ddl.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "E-integrated",
+      "script": "06_status_teacher_integration.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "E-integrated",
+      "script": "06_status_teacher_seed.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "E-integrated",
+      "script": "06_status_teacher_test.sql",
+      "exit_code": 0,
+      "pass_rows": 29,
+      "expected_pass": 29,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "E-integrated",
+      "script": "06_status_teacher_integration_test.sql",
+      "exit_code": 0,
+      "pass_rows": 14,
+      "expected_pass": 14,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "A-test",
+      "script": "reset_test_database.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "A-test",
+      "script": "01_base_ddl.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "A-test",
+      "script": "01_base_seed.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "A-test",
+      "script": "02_course_ddl.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "A-test",
+      "script": "02_course_seed.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "A-test",
+      "script": "02_course_test.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "B-test",
+      "script": "reset_test_database.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "B-test",
+      "script": "01_base_ddl.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "B-test",
+      "script": "01_base_seed.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "B-test",
+      "script": "02_course_ddl.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "B-test",
+      "script": "02_course_seed.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "B-test",
+      "script": "03_score_ddl.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "B-test",
+      "script": "03_score_seed.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "B-test",
+      "script": "03_score_test.sql",
+      "exit_code": 0,
+      "pass_rows": 3,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "C-test",
+      "script": "reset_test_database.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "C-test",
+      "script": "01_base_ddl.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "C-test",
+      "script": "01_base_seed.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "C-test",
+      "script": "02_course_ddl.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "C-test",
+      "script": "02_course_seed.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "C-test",
+      "script": "04_exam_room_ddl.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "C-test",
+      "script": "04_exam_room_seed.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "C-test",
+      "script": "04_exam_room_test.sql",
+      "exit_code": 0,
+      "pass_rows": 90,
+      "expected_pass": 90,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "package",
+      "script": "reset_test_database.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "package",
+      "script": "00_import_available_with_07.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "package",
+      "script": "probe_package.sql",
+      "exit_code": 0,
+      "pass_rows": 1,
+      "expected_pass": 1,
+      "ok": true,
+      "stderr": ""
+    }
+  ]
+}

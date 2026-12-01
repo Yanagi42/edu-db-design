@@ -1,0 +1,19 @@
+student_count
+80
+score_count
+121
+exam_count
+8
+E_requests
+2
+admin_class_id	stored_count	actual_count	is_consistent
+CLS01	10	10	1
+CLS02	10	10	1
+CLS03	10	10	1
+CLS04	10	10	1
+CLS05	10	10	1
+CLS06	10	10	1
+CLS07	10	10	1
+CLS08	10	10	1
+test_case	result
+ES_PACKAGE_BASELINE	PASS
