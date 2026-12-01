@@ -5,7 +5,7 @@ schedule_id	offering_id	course_name	term_id	teacher_id	teacher_name	classroom_id
 change_id	schedule_id	change_type	approval_status	original_plan	target_plan	reason
 6	7	调课	待审核	第1-16周(全) 周2 5-6节 / R004 / T001	第2-16周(全) 周5 1-2节 / R008 / T002	参加国际数据库学术会议出差，申请调至周五1-2节教二楼205并由李明华副教授合讲代课
 change_id	approval_status	reviewer	review_time	review_comment	schedule_id	current_teacher	teacher_name	current_room	current_loc	current_time_slot
-6	已通过	ADM01	2026-12-01 14:38:42	已核验目标教室、教师与学生课表无冲突，批准调课	7	T002	李明华	R008	教二楼205	第2-16周(全) 周5 第1-2节
+6	已通过	ADM01	2026-12-01 16:16:58	已核验目标教室、教师与学生课表无冲突，批准调课	7	T002	李明华	R008	教二楼205	第2-16周(全) 周5 第1-2节
 section_title
 === [测试项 2] 查询学生 S011 在 2026-1 学期的个人课表 ===
 student_id	student_name	term_id	course_id	course_name	course_type	credit	teacher_name	classroom_location	start_week	end_week	week_type	day_of_week	start_section	end_section
@@ -100,7 +100,7 @@ change_id	teacher_id	teacher_name	change_type	approval_status	orig_classroom_id	
 2	T003	张志远	调课	已通过	R004	R002	参加国家自然科学基金答辩，申请由周五3-4节R004调至周二1-2节R002	2026-09-06 09:30:00
 3	T004	陈晓峰	停课	已驳回	R003	NULL	因临时出差申请第4周停课一次	2026-09-08 11:15:00
 4	T005	赵静怡	调课	待审核	R003	R008	申请由主讲教师陈晓峰代授部分章节	2026-09-10 08:45:00
-6	T001	王建国	调课	已通过	R004	R008	参加国际数据库学术会议出差，申请调至周五1-2节教二楼205并由李明华副教授合讲代课	2026-12-01 14:38:42
+6	T001	王建国	调课	已通过	R004	R008	参加国际数据库学术会议出差，申请调至周五1-2节教二楼205并由李明华副教授合讲代课	2026-12-01 16:16:58
 section_title
 === [测试项 11] 异常拦截：新增排课记录与同时间教室已有课程冲突 ===
 test_case	actual_outcome	mysql_errno	db_message	rows_before	rows_after

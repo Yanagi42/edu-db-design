@@ -17,3 +17,25 @@ CLS07	10	10	1
 CLS08	10	10	1
 test_case	result
 ES_PACKAGE_BASELINE	PASS
+D_table	seeded_rows
+eval_indicator	3
+D_table	seeded_rows
+eval_score_detail	213
+D_table	seeded_rows
+eval_submission	71
+D_table	seeded_rows
+eval_task	1
+D_table	seeded_rows
+thesis_advisor_change	0
+D_table	seeded_rows
+thesis_process_doc	110
+D_table	seeded_rows
+thesis_selection	22
+D_table	seeded_rows
+thesis_title_change	0
+D_table	seeded_rows
+thesis_topic	14
+D_table	seeded_rows
+thesis_topic_major	14
+test_case	result
+ES_PACKAGE_D_SCHEMA_AND_SEED	PASS

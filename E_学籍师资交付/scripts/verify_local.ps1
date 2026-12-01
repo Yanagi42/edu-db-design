@@ -3,12 +3,31 @@
 param(
     [string]$MySqlBin = '',
     [switch]$IncludeOtherMembers,
-    [switch]$IncludeOptimization
+    [switch]$IncludeOptimization,
+    [switch]$RequireAll
 )
 $ErrorActionPreference='Stop'
 $e=Split-Path $PSScriptRoot -Parent
 $root=Split-Path $e -Parent
 $results=Join-Path $e 'results'
+$packageSql=Join-Path $e '交付汇总/sql'
+$d=@(Get-ChildItem -LiteralPath $root -Directory | Where-Object {$_.Name -like 'D_*'})
+if($d.Count -gt 1){throw 'Multiple member D directories; select a single source of truth before verification.'}
+$dReady=$d.Count -eq 1
+if($dReady){
+    foreach($n in '05_thesis_eval_ddl.sql','05_thesis_eval_seed.sql','05_thesis_eval_test.sql'){
+        if(!(Test-Path -LiteralPath (Join-Path $d[0].FullName "sql/$n") -PathType Leaf)){throw "Incomplete member D SQL: $n"}
+    }
+}
+if($RequireAll){
+    $IncludeOtherMembers=$true
+    $IncludeOptimization=$true
+    if(!$dReady){throw 'Full verification requires the member D SQL and a complete five-member package.'}
+    if(!(Test-Path -LiteralPath (Join-Path $packageSql '00_import_all.sql') -PathType Leaf)){throw 'Run build_delivery.ps1 -RequireAll before full verification.'}
+}
+$dTestVerified=$false
+$fullPackageVerified=$false
+$packageManifestHash=$null
 New-Item -ItemType Directory -Force -Path $results | Out-Null
 if (!$MySqlBin) { $MySqlBin=Split-Path (Get-Command mysqld.exe -ErrorAction Stop).Source -Parent }
 $server=Join-Path $MySqlBin 'mysqld.exe'
@@ -34,6 +53,12 @@ function Sql-Path([string]$Letter,[string]$Name) {
     $p=Join-Path $member[0].FullName "sql/$Name"
     if(!(Test-Path -LiteralPath $p -PathType Leaf)){throw "Missing $p"}
     $p
+}
+function Canonical-SqlHash([string]$Path) {
+    $normalized=[IO.File]::ReadAllText($Path,[Text.UTF8Encoding]::new($false,$true)).Replace("`r`n","`n").Replace("`r","`n")
+    $sha=[Security.Cryptography.SHA256]::Create()
+    try { ([BitConverter]::ToString($sha.ComputeHash($utf8.GetBytes($normalized)))).Replace('-','') }
+    finally { $sha.Dispose() }
 }
 function Invoke-Step([string]$Suite,[string]$Sql,[string]$OutputName='', [int]$ExpectedPass=-1,[string]$WorkingDir=$root) {
     $name=[IO.Path]::GetFileName($Sql)
@@ -75,6 +100,7 @@ try {
     $s='E-core'; Reset-TestDb $s; Init-A $s; Init-Mit $s 'E' '06_status_teacher'
     Invoke-Step $s (Sql-Path 'E' '06_status_teacher_test.sql') '06_status_teacher_core_only.tsv' 29
     $s='E-integrated'; Reset-TestDb $s; Init-A $s; Init-Mit $s 'B' '03_score'; Init-Mit $s 'C' '04_exam_room'
+    if($dReady){ Init-Mit $s 'D' '05_thesis_eval' }
     Invoke-Step $s (Sql-Path 'E' '06_status_teacher_ddl.sql')
     Invoke-Step $s (Sql-Path 'E' '06_status_teacher_integration.sql')
     Invoke-Step $s (Sql-Path 'E' '06_status_teacher_seed.sql')
@@ -88,16 +114,29 @@ try {
         Invoke-Step $s (Sql-Path 'B' '03_score_test.sql') '03_score_reverify.tsv'
         $s='C-test'; Reset-TestDb $s; Init-A $s; Init-Mit $s 'C' '04_exam_room'
         Invoke-Step $s (Sql-Path 'C' '04_exam_room_test.sql') '04_exam_room_reverify.tsv' 90
-        # D is not treated as passed if absent. Once present, run the member's test with its declared baseline.
-        $d=@(Get-ChildItem -LiteralPath $root -Directory | Where-Object {$_.Name -like 'D_*'})
-        if($d.Count -eq 1 -and (Test-Path -LiteralPath (Join-Path $d[0].FullName 'sql/05_thesis_eval_test.sql'))){
-            $s='D-test'; Reset-TestDb $s; Init-A $s; Init-Mit $s 'D' '05_thesis_eval'; Invoke-Step $s (Sql-Path 'D' '05_thesis_eval_test.sql') '05_thesis_eval_reverify.tsv'
+        # Run the D test against its independent declared baseline rather than counting a missing test as a pass.
+        if($dReady){
+            $s='D-test'; Reset-TestDb $s; Init-A $s; Init-Mit $s 'D' '05_thesis_eval'; Invoke-Step $s (Sql-Path 'D' '05_thesis_eval_test.sql') '05_thesis_eval_reverify.tsv' 48
+            $dTestVerified=$true
         }
     }
-    $packageSql=Join-Path $e '交付汇总/sql'
     if(Test-Path -LiteralPath (Join-Path $packageSql '00_import_available.sql')) {
         $s='package'; Reset-TestDb $s
-        $entry=if($IncludeOptimization){'00_import_available_with_07.sql'}else{'00_import_available.sql'}
+        $manifestPath=Join-Path (Split-Path $packageSql -Parent) 'SQL_manifest.csv'
+        if(!(Test-Path -LiteralPath $manifestPath -PathType Leaf)){throw 'Package manifest is missing; rebuild the delivery.'}
+        $manifest=@(Import-Csv -LiteralPath $manifestPath)
+        if($manifest.Count -ne $(if($dReady){20}else{17})){throw 'Package SQL manifest count does not match the actual source baseline.'}
+        foreach($row in $manifest){
+            if($row.member -notmatch '^[ABCDE]$' -or $row.filename -notmatch '^\d{2}_[A-Za-z0-9_]+\.sql$'){throw 'Invalid SQL manifest entry.'}
+            if((Canonical-SqlHash (Sql-Path $row.member $row.filename)) -ne $row.sha256_lf -or (Canonical-SqlHash (Join-Path $packageSql $row.filename)) -ne $row.sha256_lf){throw "Package SQL content is stale or mismatched: $($row.filename)"}
+        }
+        $packageManifestHash=(Get-FileHash -LiteralPath $manifestPath -Algorithm SHA256).Hash
+        $entry=if($IncludeOptimization -and $dReady){'00_import_all.sql'}elseif($IncludeOptimization){'00_import_available_with_07.sql'}else{'00_import_available.sql'}
+        if($entry -eq '00_import_all.sql'){
+            $expectedSources=@('01_base_ddl.sql','01_base_seed.sql','02_course_ddl.sql','02_course_seed.sql','03_score_ddl.sql','03_score_seed.sql','04_exam_room_ddl.sql','04_exam_room_seed.sql','05_thesis_eval_ddl.sql','05_thesis_eval_seed.sql','06_status_teacher_ddl.sql','06_status_teacher_integration.sql','06_status_teacher_seed.sql','07_opt_rbac.sql')
+            $sourceLines=@(Get-Content -LiteralPath (Join-Path $packageSql $entry) -Encoding UTF8 | ForEach-Object {if($_ -match '^\s*SOURCE\s+([^;]+);\s*$'){$Matches[1]}})
+            if(($sourceLines -join '|') -ne ($expectedSources -join '|')){throw 'The complete import entry does not match the required 01-07 source order.'}
+        }
         Invoke-Step $s (Join-Path $packageSql $entry) '00_package_reverify.tsv' -1 $packageSql
         $probe=Join-Path $temp 'probe_package.sql'
         $probeSql=@'
@@ -122,9 +161,37 @@ CALL sp_es_verify_package()$$
 DROP PROCEDURE sp_es_verify_package$$
 DELIMITER ;
 '@
+        if($dReady){
+            # Verify the actual 05 DDL's tables exist in the package, without inventing D's table names or seed counts.
+            $ddlText=[IO.File]::ReadAllText((Sql-Path 'D' '05_thesis_eval_ddl.sql'),$utf8)
+            $dTables=@([regex]::Matches($ddlText,'(?im)^\s*CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(?:(?:`?[A-Za-z0-9_]+`?)\.)?`?([A-Za-z0-9_]+)`?\s*\(') | ForEach-Object {$_.Groups[1].Value} | Sort-Object -Unique)
+            $expectedDTables=@('eval_indicator','eval_score_detail','eval_submission','eval_task','thesis_advisor_change','thesis_process_doc','thesis_selection','thesis_title_change','thesis_topic','thesis_topic_major')
+            if(($dTables -join '|') -ne ($expectedDTables -join '|')){throw 'The actual 05 DDL no longer matches the audited ten-table D model.'}
+            foreach($table in $dTables){$probeSql+="`n"+('SELECT ''{0}'' AS D_table, COUNT(*) AS seeded_rows FROM `{0}`;' -f $table)}
+            $probeSql+="`n"+@'
+DELIMITER $$
+CREATE PROCEDURE sp_es_verify_package_d()
+BEGIN
+  IF (SELECT COUNT(*) FROM thesis_topic)<>14
+    OR (SELECT COUNT(*) FROM thesis_selection WHERE graduation_year=2027 AND status='已选中')<>22
+    OR (SELECT COUNT(*) FROM v_te_thesis_unselected WHERE enrollment_grade=2023)<>8
+    OR (SELECT COUNT(*) FROM eval_task)<>1 OR (SELECT COUNT(*) FROM eval_indicator)<>3
+    OR (SELECT COUNT(*) FROM eval_submission)<>71 OR (SELECT COUNT(*) FROM eval_score_detail)<>213
+    OR (SELECT COUNT(*) FROM v_te_eval_teacher_result WHERE term_id='2026-1' AND sample_count>0)<>12 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='ES_PACKAGE_D: 05 seed counts or D query baseline mismatch';
+  END IF;
+  SELECT 'ES_PACKAGE_D_SCHEMA_AND_SEED' AS test_case,'PASS' AS result;
+END$$
+CALL sp_es_verify_package_d()$$
+DROP PROCEDURE sp_es_verify_package_d$$
+DELIMITER ;
+'@
+        }
         [IO.File]::WriteAllText($probe,$probeSql,$utf8)
-        Invoke-Step $s $probe '00_package_probe.tsv' 1
+        Invoke-Step $s $probe '00_package_probe.tsv' $(if($dReady){2}else{1})
+        $fullPackageVerified=$entry -eq '00_import_all.sql' -and $dTestVerified -and $IncludeOtherMembers -and $IncludeOptimization
     }
+    if($RequireAll -and !$fullPackageVerified){throw 'The five-member independent tests and complete 01-07 import did not all run.'}
     $successful=$true
 } finally {
     if($started){
@@ -135,7 +202,7 @@ DELIMITER ;
         $serverProc.Refresh(); if(!$serverProc.HasExited){$null=$serverProc.WaitForExit(15000)}
     }
     $dPresent=@(Get-ChildItem -LiteralPath $root -Directory | Where-Object {$_.Name -like 'D_*'}).Count -eq 1
-    [pscustomobject]@{mysql_version=$version;date=(Get-Date -Format 'yyyy-MM-dd HH:mm:ss K');isolated_networking='Windows shared memory; TCP disabled';successful=$successful;d_directory_present=$dPresent;other_members_reverified=[bool]$IncludeOtherMembers;optimization_requested=[bool]$IncludeOptimization;steps=$record} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $results 'verification_summary.json') -Encoding UTF8
+    [pscustomobject]@{mysql_version=$version;date=(Get-Date -Format 'yyyy-MM-dd HH:mm:ss K');isolated_networking='Windows shared memory; TCP disabled';successful=$successful;d_directory_present=$dPresent;d_test_verified=$dTestVerified;complete_package_verified=$fullPackageVerified;package_manifest_sha256=$packageManifestHash;other_members_reverified=[bool]$IncludeOtherMembers;optimization_requested=[bool]$IncludeOptimization;steps=$record} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $results 'verification_summary.json') -Encoding UTF8
     if(Test-Path -LiteralPath (Join-Path $temp 'server.err')) { Copy-Item -LiteralPath (Join-Path $temp 'server.err') -Destination (Join-Path $results 'mysql_server.txt') -Force }
     $actual=(Resolve-Path -LiteralPath $temp).Path
     $expected=[IO.Path]::GetFullPath($temp)
