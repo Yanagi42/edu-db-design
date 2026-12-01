@@ -10,7 +10,10 @@ A_组长交付/
 ├── docs/
 │   ├── 01_需求分析_A组长.md          # 阶段 1：公共实体契约、课程需求与概念 E-R 子图
 │   ├── 02_系统设计_A组长.md          # 阶段 2：逻辑/物理设计、反范式权衡、RBAC/索引与全量数据字典
-│   └── 03_测试与优化_A组长.md        # 阶段 3：12 项课程业务实测、视图隔离与 EXPLAIN 优化对比
+│   ├── 03_测试与优化_A组长.md        # 阶段 3：12 项课程业务实测、视图隔离与 EXPLAIN 优化对比
+│   └── figures/                     # 可直接展示与插图的高清矢量/位图（概念 E-R 与逻辑结构图）
+│       ├── 01_A_概念ER图.png/.svg
+│       └── 02_A_逻辑结构ER图.png/.svg
 └── sql/
     ├── 01_base_ddl.sql              # 公共底座建表（7 张共享主表，库名 edu_system）
     ├── 01_base_seed.sql             # 公共底座造数（4 学院/5 专业/8 班/18 教师/16 教室/80 学生）
@@ -37,6 +40,10 @@ mysql -u root -p --default-character-set=utf8mb4 < sql/02_course_seed.sql
 mysql -u root -p --default-character-set=utf8mb4 < sql/02_course_test.sql
 mysql -u root -p --default-character-set=utf8mb4 < sql/07_opt_rbac.sql
 ```
+
+> **多模块联调与重跑边界**：
+> - `02_course_seed.sql` 与 `02_course_test.sql` 按从空库执行一次设计，不可在已有业务数据上反复重灌。
+> - 与 B / C / D / E 联合导入时，请先执行第 1–2 步建立干净种子基线，再导入下游模块脚本（切勿在下游模块造数前运行会改动种子数据的 `02_course_test.sql`）；`07_opt_rbac.sql` 在所有业务模块导入后再执行。
 
 ## 三、公共主表主键与现成种子 ID 速查（供 B / C / D / E 建外键）
 

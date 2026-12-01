@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1230" viewBox="0 0 1800 1230">
+  <defs>
+    <style>
+      text { font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Segoe UI', sans-serif; }
+      .mono { font-family: 'Cascadia Mono', 'Consolas', 'JetBrains Mono', monospace; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="1800" height="1230" fill="#FFFFFF"/>
+
+  <rect x="0" y="0" width="1800" height="82" fill="#0F172A"/>
+  <text x="40" y="38" font-size="24" font-weight="700" fill="#F8FAFC">教务系统数据库 · 逻辑结构设计总览图（成员 A：19 张表 PK/FK 与三层架构）</text>
+  <text x="40" y="64" font-size="13.5" fill="#94A3B8">阶段 2 系统设计交付 | InnoDB · utf8mb4_0900_ai_ci | 35 条外键约束 · 5 处有意识反范式冗余（★ 标注） · 4 组 M:N 关联拆表</text>
+  <rect x="1520" y="22" width="240" height="36" rx="18" fill="#1E293B" stroke="#334155"/>
+  <text x="1640" y="45" text-anchor="middle" font-size="13" font-weight="600" fill="#34D399">19 表 · 6 视图 · 5 复合索引</text>
+
+  <rect x="26" y="102" width="1748" height="316" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="42" y="114" width="380" height="28" rx="6" fill="#DBEAFE"/>
+  <text x="56" y="133" font-size="13.5" font-weight="700" fill="#1E3A8A">第一层：公共底座层 01_base_ddl.sql（7 张共享主表 · 7 FK）</text>
+
+  <!-- Layer 2: Course -->
+  <rect x="26" y="444" width="1748" height="416" rx="12" fill="#FFFDF9" stroke="#E2C799" stroke-width="1.5"/>
+  <rect x="42" y="456" width="470" height="28" rx="6" fill="#FEF3C7"/>
+  <text x="56" y="475" font-size="13.5" font-weight="700" fill="#92400E">第二层：课程管理业务层 02_course_ddl.sql（7 张核心业务表 · 23 FK · 11 触发器 · 5 过程）</text>
+
+  <!-- Layer 3 Left: RBAC -->
+  <rect x="26" y="882" width="1214" height="252" rx="12" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.5"/>
+  <rect x="42" y="894" width="516" height="28" rx="6" fill="#CCFBF1"/>
+  <text x="56" y="913" font-size="13.5" font-weight="700" fill="#115E59">第三层（选做加分）：RBAC 权限模型 07_opt_rbac.sql（5 表 · 5 FK · 6 脱敏视图 · 5 复合索引）</text>
+
+  <!-- Layer 3 Right: Downstream -->
+  <rect x="1258" y="882" width="516" height="252" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <rect x="1274" y="894" width="330" height="28" rx="6" fill="#E2E8F0"/>
+  <text x="1288" y="913" font-size="13.5" font-weight="700" fill="#334155">下游模块单向依赖接口（不改 A 原表）</text>
+  <path d="M 344 158 L 344 148 L 201 148 L 201 158" fill="none" stroke="#3B82F6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <path d="M 592 158 L 592 148 L 449 148 L 449 158" fill="none" stroke="#3B82F6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <path d="M 840 158 L 840 148 L 697 148 L 697 158" fill="none" stroke="#3B82F6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <path d="M 1148 394 L 1148 407 L 156 407 L 156 394" fill="none" stroke="#64748B" stroke-width="1.3" marker-end="url(#arrow-slate)" stroke-dasharray="5 3"/>
+
+  <g filter="url(#card-shadow)">
+    <rect x="41" y="158" width="230" height="236" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+    <path d="M 49 158 H 263 Q 271 158 271 166 V 192 H 41 V 166 Q 41 158 49 158 Z" fill="#1E3A5F"/>
+    <text x="51" y="174" font-size="12.5" font-weight="700" fill="#FFFFFF" class="mono">college</text>
+    <text x="51" y="188" font-size="10.5" fill="#CBD5E1">学院基础表</text>
+    <rect x="49" y="201" width="22" height="15" rx="3" fill="#DBEAFE"/><text x="60" y="212" text-anchor="middle" font-size="9" font-weight="700" fill="#1D4ED8" class="mono">PK</text><text x="76" y="212" font-size="11" font-weight="700" fill="#0F172A" class="mono">college_id</text><text x="263" y="212" text-anchor="end" font-size="9.5" fill="#64748B">VC(16)</text>
+<rect x="49" y="221" width="22" height="15" rx="3" fill="#F3E8FF"/><text x="60" y="232" text-anchor="middle" font-size="9" font-weight="700" fill="#6B21A8" class="mono">UK</text><text x="76" y="232" font-size="11" font-weight="500" fill="#0F172A" class="mono">college_name</text><text x="263" y="232" text-anchor="end" font-size="9.5" fill="#64748B">VC(64)</text>
+<text x="60" y="252" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="76" y="252" font-size="11" font-weight="500" fill="#334155" class="mono">office_location</text><text x="263" y="252" text-anchor="end" font-size="9.5" fill="#64748B">VC(64)</text>
+<text x="60" y="272" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="76" y="272" font-size="11" font-weight="500" fill="#334155" class="mono">contact_phone</text><text x="263" y="272" text-anchor="end" font-size="9.5" fill="#64748B">VC(32)</text>
+<text x="60" y="292" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="76" y="292" font-size="11" font-weight="500" fill="#334155" class="mono">created_at</text><text x="263" y="292" text-anchor="end" font-size="9.5" fill="#64748B">DATETIME</text>
+
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="289" y="158" width="230" height="236" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+    <path d="M 297 158 H 511 Q 519 158 519 166 V 192 H 289 V 166 Q 289 158 297 158 Z" fill="#1E3A5F"/>
+    <text x="299" y="174" font-size="12.5" font-weight="700" fill="#FFFFFF" class="mono">major</text>
+    <text x="299" y="188" font-size="10.5" fill="#CBD5E1">专业基础表</text>
+    <rect x="297" y="201" width="22" height="15" rx="3" fill="#DBEAFE"/><text x="308" y="212" text-anchor="middle" font-size="9" font-weight="700" fill="#1D4ED8" class="mono">PK</text><text x="324" y="212" font-size="11" font-weight="700" fill="#0F172A" class="mono">major_id</text><text x="511" y="212" text-anchor="end" font-size="9.5" fill="#64748B">VC(16)</text>
+<rect x="297" y="221" width="22" height="15" rx="3" fill="#E2E8F0"/><text x="308" y="232" text-anchor="middle" font-size="9" font-weight="700" fill="#334155" class="mono">FK</text><text x="324" y="232" font-size="11" font-weight="500" fill="#334155" class="mono">college_id</text><text x="511" y="232" text-anchor="end" font-size="9.5" fill="#64748B">→college</text>
+<rect x="297" y="241" width="22" height="15" rx="3" fill="#F3E8FF"/><text x="308" y="252" text-anchor="middle" font-size="9" font-weight="700" fill="#6B21A8" class="mono">UK</text><text x="324" y="252" font-size="11" font-weight="500" fill="#0F172A" class="mono">(college,name)</text><text x="511" y="252" text-anchor="end" font-size="9.5" fill="#64748B">唯一</text>
+<text x="308" y="272" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="324" y="272" font-size="11" font-weight="500" fill="#334155" class="mono">req_elective_cr</text><text x="511" y="272" text-anchor="end" font-size="9.5" fill="#64748B">DEC(5,1)</text>
+<text x="308" y="292" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="324" y="292" font-size="11" font-weight="500" fill="#334155" class="mono">duration_years</text><text x="511" y="292" text-anchor="end" font-size="9.5" fill="#64748B">2–8年</text>
+
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="537" y="158" width="230" height="236" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+    <path d="M 545 158 H 759 Q 767 158 767 166 V 192 H 537 V 166 Q 537 158 545 158 Z" fill="#1E3A5F"/>
+    <text x="547" y="174" font-size="12.5" font-weight="700" fill="#FFFFFF" class="mono">admin_class</text>
+    <text x="547" y="188" font-size="10.5" fill="#CBD5E1">行政班级表</text>
+    <rect x="545" y="201" width="22" height="15" rx="3" fill="#DBEAFE"/><text x="556" y="212" text-anchor="middle" font-size="9" font-weight="700" fill="#1D4ED8" class="mono">PK</text><text x="572" y="212" font-size="11" font-weight="700" fill="#0F172A" class="mono">admin_class_id</text><text x="759" y="212" text-anchor="end" font-size="9.5" fill="#64748B">VC(16)</text>
+<rect x="545" y="221" width="22" height="15" rx="3" fill="#F3E8FF"/><text x="556" y="232" text-anchor="middle" font-size="9" font-weight="700" fill="#6B21A8" class="mono">UK</text><text x="572" y="232" font-size="11" font-weight="500" fill="#0F172A" class="mono">class_name</text><text x="759" y="232" text-anchor="end" font-size="9.5" fill="#64748B">VC(64)</text>
+<rect x="545" y="241" width="22" height="15" rx="3" fill="#E2E8F0"/><text x="556" y="252" text-anchor="middle" font-size="9" font-weight="700" fill="#334155" class="mono">FK</text><text x="572" y="252" font-size="11" font-weight="500" fill="#334155" class="mono">major_id</text><text x="759" y="252" text-anchor="end" font-size="9.5" fill="#64748B">→major</text>
+<rect x="545" y="261" width="22" height="15" rx="3" fill="#FEE2E2"/><text x="556" y="272" text-anchor="middle" font-size="9" font-weight="700" fill="#B91C1C" class="mono">★</text><text x="572" y="272" font-size="11" font-weight="700" fill="#B91C1C" class="mono">college_id</text><text x="759" y="272" text-anchor="end" font-size="9.5" fill="#64748B">FK冗余</text>
+<rect x="545" y="281" width="22" height="15" rx="3" fill="#FEE2E2"/><text x="556" y="292" text-anchor="middle" font-size="9" font-weight="700" fill="#B91C1C" class="mono">★</text><text x="572" y="292" font-size="11" font-weight="700" fill="#B91C1C" class="mono">student_count</text><text x="759" y="292" text-anchor="end" font-size="9.5" fill="#64748B">衍生冗余</text>
+<text x="556" y="312" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="572" y="312" font-size="11" font-weight="500" fill="#334155" class="mono">grade</text><text x="759" y="312" text-anchor="end" font-size="9.5" fill="#64748B">2000–2100</text>
+
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="785" y="158" width="230" height="236" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+    <path d="M 793 158 H 1007 Q 1015 158 1015 166 V 192 H 785 V 166 Q 785 158 793 158 Z" fill="#1E3A5F"/>
+    <text x="795" y="174" font-size="12.5" font-weight="700" fill="#FFFFFF" class="mono">student</text>
+    <text x="795" y="188" font-size="10.5" fill="#CBD5E1">学生基础信息表</text>
+    <rect x="793" y="201" width="22" height="15" rx="3" fill="#DBEAFE"/><text x="804" y="212" text-anchor="middle" font-size="9" font-weight="700" fill="#1D4ED8" class="mono">PK</text><text x="820" y="212" font-size="11" font-weight="700" fill="#0F172A" class="mono">student_id</text><text x="1007" y="212" text-anchor="end" font-size="9.5" fill="#64748B">VC(16)</text>
+<rect x="793" y="221" width="22" height="15" rx="3" fill="#E2E8F0"/><text x="804" y="232" text-anchor="middle" font-size="9" font-weight="700" fill="#334155" class="mono">FK</text><text x="820" y="232" font-size="11" font-weight="500" fill="#334155" class="mono">admin_class_id</text><text x="1007" y="232" text-anchor="end" font-size="9.5" fill="#64748B">→class</text>
+<rect x="793" y="241" width="22" height="15" rx="3" fill="#FEE2E2"/><text x="804" y="252" text-anchor="middle" font-size="9" font-weight="700" fill="#B91C1C" class="mono">★</text><text x="820" y="252" font-size="11" font-weight="700" fill="#B91C1C" class="mono">major_id</text><text x="1007" y="252" text-anchor="end" font-size="9.5" fill="#64748B">FK冗余</text>
+<rect x="793" y="261" width="22" height="15" rx="3" fill="#FEE2E2"/><text x="804" y="272" text-anchor="middle" font-size="9" font-weight="700" fill="#B91C1C" class="mono">★</text><text x="820" y="272" font-size="11" font-weight="700" fill="#B91C1C" class="mono">college_id</text><text x="1007" y="272" text-anchor="end" font-size="9.5" fill="#64748B">FK冗余</text>
+<text x="804" y="292" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="820" y="292" font-size="11" font-weight="500" fill="#334155" class="mono">grade/graduating</text><text x="1007" y="292" text-anchor="end" font-size="9.5" fill="#64748B">年级/毕业</text>
+<text x="804" y="312" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="820" y="312" font-size="11" font-weight="500" fill="#334155" class="mono">enroll_status</text><text x="1007" y="312" text-anchor="end" font-size="9.5" fill="#64748B">学籍状态</text>
+<text x="804" y="332" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="820" y="332" font-size="11" font-weight="500" fill="#334155" class="mono">family_info</text><text x="1007" y="332" text-anchor="end" font-size="9.5" fill="#64748B">视图脱敏</text>
+
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="1033" y="158" width="230" height="236" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+    <path d="M 1041 158 H 1255 Q 1263 158 1263 166 V 192 H 1033 V 166 Q 1033 158 1041 158 Z" fill="#1E3A5F"/>
+    <text x="1043" y="174" font-size="12.5" font-weight="700" fill="#FFFFFF" class="mono">teacher</text>
+    <text x="1043" y="188" font-size="10.5" fill="#CBD5E1">教师基础信息表</text>
+    <rect x="1041" y="201" width="22" height="15" rx="3" fill="#DBEAFE"/><text x="1052" y="212" text-anchor="middle" font-size="9" font-weight="700" fill="#1D4ED8" class="mono">PK</text><text x="1068" y="212" font-size="11" font-weight="700" fill="#0F172A" class="mono">teacher_id</text><text x="1255" y="212" text-anchor="end" font-size="9.5" fill="#64748B">VC(16)</text>
+<rect x="1041" y="221" width="22" height="15" rx="3" fill="#E2E8F0"/><text x="1052" y="232" text-anchor="middle" font-size="9" font-weight="700" fill="#334155" class="mono">FK</text><text x="1068" y="232" font-size="11" font-weight="500" fill="#334155" class="mono">college_id</text><text x="1255" y="232" text-anchor="end" font-size="9.5" fill="#64748B">→college</text>
+<text x="1052" y="252" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="1068" y="252" font-size="11" font-weight="500" fill="#334155" class="mono">teacher_name</text><text x="1255" y="252" text-anchor="end" font-size="9.5" fill="#64748B">VC(64)</text>
+<text x="1052" y="272" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="1068" y="272" font-size="11" font-weight="500" fill="#334155" class="mono">title</text><text x="1255" y="272" text-anchor="end" font-size="9.5" fill="#64748B">4级职称</text>
+<rect x="1041" y="281" width="22" height="15" rx="3" fill="#FEE2E2"/><text x="1052" y="292" text-anchor="middle" font-size="9" font-weight="700" fill="#B91C1C" class="mono">★</text><text x="1068" y="292" font-size="11" font-weight="700" fill="#B91C1C" class="mono">age</text><text x="1255" y="292" text-anchor="end" font-size="9.5" fill="#64748B">衍生冗余</text>
+<text x="1052" y="312" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="1068" y="312" font-size="11" font-weight="500" fill="#334155" class="mono">birth/status</text><text x="1255" y="312" text-anchor="end" font-size="9.5" fill="#64748B">生日/在职</text>
+
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="1281" y="158" width="230" height="236" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+    <path d="M 1289 158 H 1503 Q 1511 158 1511 166 V 192 H 1281 V 166 Q 1281 158 1289 158 Z" fill="#1E3A5F"/>
+    <text x="1291" y="174" font-size="12.5" font-weight="700" fill="#FFFFFF" class="mono">term</text>
+    <text x="1291" y="188" font-size="10.5" fill="#CBD5E1">教学学期基准表</text>
+    <rect x="1289" y="201" width="22" height="15" rx="3" fill="#DBEAFE"/><text x="1300" y="212" text-anchor="middle" font-size="9" font-weight="700" fill="#1D4ED8" class="mono">PK</text><text x="1316" y="212" font-size="11" font-weight="700" fill="#0F172A" class="mono">term_id</text><text x="1503" y="212" text-anchor="end" font-size="9.5" fill="#64748B">VC(16)</text>
+<rect x="1289" y="221" width="22" height="15" rx="3" fill="#F3E8FF"/><text x="1300" y="232" text-anchor="middle" font-size="9" font-weight="700" fill="#6B21A8" class="mono">UK</text><text x="1316" y="232" font-size="11" font-weight="500" fill="#0F172A" class="mono">term_name</text><text x="1503" y="232" text-anchor="end" font-size="9.5" fill="#64748B">VC(64)</text>
+<text x="1300" y="252" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="1316" y="252" font-size="11" font-weight="500" fill="#334155" class="mono">academic_year</text><text x="1503" y="252" text-anchor="end" font-size="9.5" fill="#64748B">学年</text>
+<text x="1300" y="272" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="1316" y="272" font-size="11" font-weight="500" fill="#334155" class="mono">semester_no</text><text x="1503" y="272" text-anchor="end" font-size="9.5" fill="#64748B">1/2/3</text>
+<text x="1300" y="292" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="1316" y="292" font-size="11" font-weight="500" fill="#334155" class="mono">start/end_date</text><text x="1503" y="292" text-anchor="end" font-size="9.5" fill="#64748B">DATE</text>
+<text x="1300" y="312" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="1316" y="312" font-size="11" font-weight="500" fill="#334155" class="mono">total_weeks</text><text x="1503" y="312" text-anchor="end" font-size="9.5" fill="#64748B">1–30周</text>
+<text x="1300" y="332" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="1316" y="332" font-size="11" font-weight="500" fill="#334155" class="mono">is_current/stat</text><text x="1503" y="332" text-anchor="end" font-size="9.5" fill="#64748B">当前标志</text>
+
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="1529" y="158" width="230" height="236" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+    <path d="M 1537 158 H 1751 Q 1759 158 1759 166 V 192 H 1529 V 166 Q 1529 158 1537 158 Z" fill="#1E3A5F"/>
+    <text x="1539" y="174" font-size="12.5" font-weight="700" fill="#FFFFFF" class="mono">classroom</text>
+    <text x="1539" y="188" font-size="10.5" fill="#CBD5E1">物理教室资源表</text>
+    <rect x="1537" y="201" width="22" height="15" rx="3" fill="#DBEAFE"/><text x="1548" y="212" text-anchor="middle" font-size="9" font-weight="700" fill="#1D4ED8" class="mono">PK</text><text x="1564" y="212" font-size="11" font-weight="700" fill="#0F172A" class="mono">classroom_id</text><text x="1751" y="212" text-anchor="end" font-size="9.5" fill="#64748B">VC(16)</text>
+<rect x="1537" y="221" width="22" height="15" rx="3" fill="#F3E8FF"/><text x="1548" y="232" text-anchor="middle" font-size="9" font-weight="700" fill="#6B21A8" class="mono">UK</text><text x="1564" y="232" font-size="11" font-weight="500" fill="#0F172A" class="mono">(building,room)</text><text x="1751" y="232" text-anchor="end" font-size="9.5" fill="#64748B">唯一位置</text>
+<text x="1548" y="252" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="1564" y="252" font-size="11" font-weight="500" fill="#334155" class="mono">capacity</text><text x="1751" y="252" text-anchor="end" font-size="9.5" fill="#64748B">10–500</text>
+<text x="1548" y="272" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="1564" y="272" font-size="11" font-weight="500" fill="#334155" class="mono">is_multimedia</text><text x="1751" y="272" text-anchor="end" font-size="9.5" fill="#64748B">0/1</text>
+<text x="1548" y="292" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="1564" y="292" font-size="11" font-weight="500" fill="#334155" class="mono">room_type</text><text x="1751" y="292" text-anchor="end" font-size="9.5" fill="#64748B">5类场地</text>
+<text x="1548" y="312" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="1564" y="312" font-size="11" font-weight="500" fill="#334155" class="mono">status</text><text x="1751" y="312" text-anchor="end" font-size="9.5" fill="#64748B">可用/维修</text>
+
+  </g>
+  <path d="M 156 502 L 156 394" fill="none" stroke="#D97706" stroke-width="1.5" marker-end="url(#arrow-amber)"/>
+  <path d="M 384 502 L 384 437 L 1331 437 L 1331 394" fill="none" stroke="#D97706" stroke-width="1.3" marker-end="url(#arrow-amber)" stroke-dasharray="6 3"/>
+  <path d="M 464 502 L 464 431 L 652 431 L 652 394" fill="none" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#arrow-slate)" stroke-dasharray="4 3"/>
+  <path d="M 712 502 L 712 425 L 1093 425 L 1093 394" fill="none" stroke="#D97706" stroke-width="1.4" marker-end="url(#arrow-amber)"/>
+  <path d="M 900 502 L 900 394" fill="none" stroke="#D97706" stroke-width="1.5" marker-end="url(#arrow-amber)"/>
+  <path d="M 1396 502 L 1396 394" fill="none" stroke="#D97706" stroke-width="1.5" marker-end="url(#arrow-amber)"/>
+  <path d="M 1466 502 L 1466 429 L 1594 429 L 1594 394" fill="none" stroke="#D97706" stroke-width="1.4" marker-end="url(#arrow-amber)"/>
+  <path d="M 289 597 L 271 597" fill="none" stroke="#1D4ED8" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <path d="M 537 597 L 519 597" fill="none" stroke="#1D4ED8" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <path d="M 860 818 L 860 832 L 439 832 L 439 818" fill="none" stroke="#1D4ED8" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <path d="M 1113 818 L 1113 842 L 394 842 L 394 818" fill="none" stroke="#1D4ED8" stroke-width="1.4" marker-end="url(#arrow-blue)" stroke-dasharray="4 3"/>
+  <path d="M 1351 818 L 1351 851 L 349 851 L 349 818" fill="none" stroke="#1D4ED8" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <path d="M 1529 622 L 1511 622" fill="none" stroke="#1D4ED8" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <g filter="url(#card-shadow)">
+    <rect x="41" y="502" width="230" height="316" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4"/>
+    <path d="M 49 502 H 263 Q 271 502 271 510 V 536 H 41 V 510 Q 41 502 49 502 Z" fill="#9A3412"/>
+    <text x="51" y="518" font-size="12.5" font-weight="700" fill="#FFFFFF" class="mono">course</text>
+    <text x="51" y="532" font-size="10.5" fill="#CBD5E1">培养方案课程库</text>
+    <rect x="49" y="545" width="22" height="15" rx="3" fill="#DBEAFE"/><text x="60" y="556" text-anchor="middle" font-size="9" font-weight="700" fill="#1D4ED8" class="mono">PK</text><text x="76" y="556" font-size="11" font-weight="700" fill="#0F172A" class="mono">course_id</text><text x="263" y="556" text-anchor="end" font-size="9.5" fill="#64748B">VC(16)</text>
+<rect x="49" y="565" width="22" height="15" rx="3" fill="#E2E8F0"/><text x="60" y="576" text-anchor="middle" font-size="9" font-weight="700" fill="#334155" class="mono">FK</text><text x="76" y="576" font-size="11" font-weight="500" fill="#334155" class="mono">college_id</text><text x="263" y="576" text-anchor="end" font-size="9.5" fill="#64748B">→college</text>
+<rect x="49" y="585" width="22" height="15" rx="3" fill="#E2E8F0"/><text x="60" y="596" text-anchor="middle" font-size="9" font-weight="700" fill="#334155" class="mono">FK</text><text x="76" y="596" font-size="11" font-weight="500" fill="#334155" class="mono">prereq_course_id</text><text x="263" y="596" text-anchor="end" font-size="9.5" fill="#64748B">自引1:N</text>
+<text x="60" y="616" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="76" y="616" font-size="11" font-weight="500" fill="#334155" class="mono">course_name</text><text x="263" y="616" text-anchor="end" font-size="9.5" fill="#64748B">VC(100)</text>
+<text x="60" y="636" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="76" y="636" font-size="11" font-weight="500" fill="#334155" class="mono">credit</text><text x="263" y="636" text-anchor="end" font-size="9.5" fill="#64748B">DEC(3,1)</text>
+<text x="60" y="656" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="76" y="656" font-size="11" font-weight="500" fill="#334155" class="mono">hours</text><text x="263" y="656" text-anchor="end" font-size="9.5" fill="#64748B">1–240</text>
+<text x="60" y="676" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="76" y="676" font-size="11" font-weight="500" fill="#334155" class="mono">course_type</text><text x="263" y="676" text-anchor="end" font-size="9.5" fill="#64748B">必修/专选/公</text>
+<text x="60" y="696" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="76" y="696" font-size="11" font-weight="500" fill="#334155" class="mono">trg_course_bi/bu</text><text x="263" y="696" text-anchor="end" font-size="9.5" fill="#64748B">禁自引用</text>
+
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="289" y="502" width="230" height="316" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.2"/>
+    <path d="M 297 502 H 511 Q 519 502 519 510 V 536 H 289 V 510 Q 289 502 297 502 Z" fill="#1D4ED8"/>
+    <text x="299" y="518" font-size="12.5" font-weight="700" fill="#FFFFFF" class="mono">course_offering</text>
+    <text x="299" y="532" font-size="10.5" fill="#CBD5E1">开课教学班（枢纽）</text>
+    <rect x="297" y="545" width="22" height="15" rx="3" fill="#DBEAFE"/><text x="308" y="556" text-anchor="middle" font-size="9" font-weight="700" fill="#1D4ED8" class="mono">PK</text><text x="324" y="556" font-size="11" font-weight="700" fill="#0F172A" class="mono">offering_id</text><text x="511" y="556" text-anchor="end" font-size="9.5" fill="#64748B">VC(16)</text>
+<rect x="297" y="565" width="22" height="15" rx="3" fill="#E2E8F0"/><text x="308" y="576" text-anchor="middle" font-size="9" font-weight="700" fill="#334155" class="mono">FK</text><text x="324" y="576" font-size="11" font-weight="500" fill="#334155" class="mono">course_id</text><text x="511" y="576" text-anchor="end" font-size="9.5" fill="#64748B">→course</text>
+<rect x="297" y="585" width="22" height="15" rx="3" fill="#E2E8F0"/><text x="308" y="596" text-anchor="middle" font-size="9" font-weight="700" fill="#334155" class="mono">FK</text><text x="324" y="596" font-size="11" font-weight="500" fill="#334155" class="mono">term_id</text><text x="511" y="596" text-anchor="end" font-size="9.5" fill="#64748B">→term</text>
+<rect x="297" y="605" width="22" height="15" rx="3" fill="#E2E8F0"/><text x="308" y="616" text-anchor="middle" font-size="9" font-weight="700" fill="#334155" class="mono">FK</text><text x="324" y="616" font-size="11" font-weight="500" fill="#334155" class="mono">target_class_id</text><text x="511" y="616" text-anchor="end" font-size="9.5" fill="#64748B">→class可空</text>
+<text x="308" y="636" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="324" y="636" font-size="11" font-weight="500" fill="#334155" class="mono">capacity</text><text x="511" y="636" text-anchor="end" font-size="9.5" fill="#64748B">1–500</text>
+<rect x="297" y="645" width="22" height="15" rx="3" fill="#FEE2E2"/><text x="308" y="656" text-anchor="middle" font-size="9" font-weight="700" fill="#B91C1C" class="mono">★</text><text x="324" y="656" font-size="11" font-weight="700" fill="#B91C1C" class="mono">enrolled_count</text><text x="511" y="656" text-anchor="end" font-size="9.5" fill="#64748B">触发器+锁</text>
+<text x="308" y="676" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="324" y="676" font-size="11" font-weight="500" fill="#334155" class="mono">require_mm</text><text x="511" y="676" text-anchor="end" font-size="9.5" fill="#64748B">0/1</text>
+<text x="308" y="696" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="324" y="696" font-size="11" font-weight="500" fill="#334155" class="mono">status</text><text x="511" y="696" text-anchor="end" font-size="9.5" fill="#64748B">5态枚举</text>
+<text x="308" y="716" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="324" y="716" font-size="11" font-weight="500" fill="#334155" class="mono">CHK &lt;= capacity</text><text x="511" y="716" text-anchor="end" font-size="9.5" fill="#64748B">防超卖兜底</text>
+
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="537" y="502" width="230" height="316" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="2.2"/>
+    <path d="M 545 502 H 759 Q 767 502 767 510 V 536 H 537 V 510 Q 537 502 545 502 Z" fill="#B45309"/>
+    <text x="547" y="518" font-size="12.5" font-weight="700" fill="#FFFFFF" class="mono">offering_teacher</text>
+    <text x="547" y="532" font-size="10.5" fill="#CBD5E1">合讲教师关联表</text>
+    <rect x="705" y="508" width="54" height="18" rx="9" fill="#FEF3C7"/>
+    <text x="732.0" y="521" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">M:N拆表</text>
+    <rect x="545" y="545" width="22" height="15" rx="3" fill="#DBEAFE"/><text x="556" y="556" text-anchor="middle" font-size="9" font-weight="700" fill="#1D4ED8" class="mono">PK</text><text x="572" y="556" font-size="11" font-weight="700" fill="#0F172A" class="mono">offering_id</text><text x="759" y="556" text-anchor="end" font-size="9.5" fill="#64748B">复合PK+FK</text>
+<rect x="545" y="565" width="22" height="15" rx="3" fill="#DBEAFE"/><text x="556" y="576" text-anchor="middle" font-size="9" font-weight="700" fill="#1D4ED8" class="mono">PK</text><text x="572" y="576" font-size="11" font-weight="700" fill="#0F172A" class="mono">teacher_id</text><text x="759" y="576" text-anchor="end" font-size="9.5" fill="#64748B">复合PK+FK</text>
+<text x="556" y="596" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="572" y="596" font-size="11" font-weight="500" fill="#334155" class="mono">teacher_role</text><text x="759" y="596" text-anchor="end" font-size="9.5" fill="#64748B">主讲/合讲</text>
+<text x="556" y="616" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="572" y="616" font-size="11" font-weight="500" fill="#334155" class="mono">assigned_at</text><text x="759" y="616" text-anchor="end" font-size="9.5" fill="#64748B">DATETIME</text>
+<text x="556" y="636" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="572" y="636" font-size="11" font-weight="500" fill="#334155" class="mono">源概念 M:N 拆表</text><text x="759" y="636" text-anchor="end" font-size="9.5" fill="#64748B">教师↔教学班</text>
+<text x="556" y="656" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="572" y="656" font-size="11" font-weight="500" fill="#334155" class="mono">支撑 D 评教多师</text><text x="759" y="656" text-anchor="end" font-size="9.5" fill="#64748B">C 教师考表</text>
+
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="785" y="502" width="230" height="316" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="2.2"/>
+    <path d="M 793 502 H 1007 Q 1015 502 1015 510 V 536 H 785 V 510 Q 785 502 793 502 Z" fill="#B45309"/>
+    <text x="795" y="518" font-size="12.5" font-weight="700" fill="#FFFFFF" class="mono">enrollment</text>
+    <text x="795" y="532" font-size="10.5" fill="#CBD5E1">学生选课记录表</text>
+    <rect x="953" y="508" width="54" height="18" rx="9" fill="#FEF3C7"/>
+    <text x="980.0" y="521" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">M:N拆表</text>
+    <rect x="793" y="545" width="22" height="15" rx="3" fill="#DBEAFE"/><text x="804" y="556" text-anchor="middle" font-size="9" font-weight="700" fill="#1D4ED8" class="mono">PK</text><text x="820" y="556" font-size="11" font-weight="700" fill="#0F172A" class="mono">enrollment_id</text><text x="1007" y="556" text-anchor="end" font-size="9.5" fill="#64748B">BIGINT自增</text>
+<rect x="793" y="565" width="22" height="15" rx="3" fill="#F3E8FF"/><text x="804" y="576" text-anchor="middle" font-size="9" font-weight="700" fill="#6B21A8" class="mono">UK</text><text x="820" y="576" font-size="11" font-weight="500" fill="#0F172A" class="mono">(stu,offering)</text><text x="1007" y="576" text-anchor="end" font-size="9.5" fill="#64748B">防重复选课</text>
+<rect x="793" y="585" width="22" height="15" rx="3" fill="#E2E8F0"/><text x="804" y="596" text-anchor="middle" font-size="9" font-weight="700" fill="#334155" class="mono">FK</text><text x="820" y="596" font-size="11" font-weight="500" fill="#334155" class="mono">student_id</text><text x="1007" y="596" text-anchor="end" font-size="9.5" fill="#64748B">→student</text>
+<rect x="793" y="605" width="22" height="15" rx="3" fill="#E2E8F0"/><text x="804" y="616" text-anchor="middle" font-size="9" font-weight="700" fill="#334155" class="mono">FK</text><text x="820" y="616" font-size="11" font-weight="500" fill="#334155" class="mono">offering_id</text><text x="1007" y="616" text-anchor="end" font-size="9.5" fill="#64748B">→offering</text>
+<text x="804" y="636" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="820" y="636" font-size="11" font-weight="500" fill="#334155" class="mono">enroll_time</text><text x="1007" y="636" text-anchor="end" font-size="9.5" fill="#64748B">DATETIME</text>
+<text x="804" y="656" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="820" y="656" font-size="11" font-weight="500" fill="#334155" class="mono">status</text><text x="1007" y="656" text-anchor="end" font-size="9.5" fill="#64748B">已选/已退</text>
+<text x="804" y="676" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="820" y="676" font-size="11" font-weight="500" fill="#334155" class="mono">drop_time</text><text x="1007" y="676" text-anchor="end" font-size="9.5" fill="#64748B">退课时间</text>
+<text x="804" y="696" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="820" y="696" font-size="11" font-weight="500" fill="#334155" class="mono">5 触发器维护计数</text><text x="1007" y="696" text-anchor="end" font-size="9.5" fill="#64748B">M:N 拆表</text>
+
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="1033" y="502" width="230" height="316" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4"/>
+    <path d="M 1041 502 H 1255 Q 1263 502 1263 510 V 536 H 1033 V 510 Q 1033 502 1041 502 Z" fill="#9A3412"/>
+    <text x="1043" y="518" font-size="12.5" font-weight="700" fill="#FFFFFF" class="mono">course_exemption</text>
+    <text x="1043" y="532" font-size="10.5" fill="#CBD5E1">免修/免听审批表</text>
+    <rect x="1041" y="545" width="22" height="15" rx="3" fill="#DBEAFE"/><text x="1052" y="556" text-anchor="middle" font-size="9" font-weight="700" fill="#1D4ED8" class="mono">PK</text><text x="1068" y="556" font-size="11" font-weight="700" fill="#0F172A" class="mono">exemption_id</text><text x="1255" y="556" text-anchor="end" font-size="9.5" fill="#64748B">BIGINT自增</text>
+<rect x="1041" y="565" width="22" height="15" rx="3" fill="#F3E8FF"/><text x="1052" y="576" text-anchor="middle" font-size="9" font-weight="700" fill="#6B21A8" class="mono">UK</text><text x="1068" y="576" font-size="11" font-weight="500" fill="#0F172A" class="mono">(stu,off,type)</text><text x="1255" y="576" text-anchor="end" font-size="9.5" fill="#64748B">防重复申请</text>
+<rect x="1041" y="585" width="22" height="15" rx="3" fill="#E2E8F0"/><text x="1052" y="596" text-anchor="middle" font-size="9" font-weight="700" fill="#334155" class="mono">FK</text><text x="1068" y="596" font-size="11" font-weight="500" fill="#334155" class="mono">student_id</text><text x="1255" y="596" text-anchor="end" font-size="9.5" fill="#64748B">→student</text>
+<rect x="1041" y="605" width="22" height="15" rx="3" fill="#E2E8F0"/><text x="1052" y="616" text-anchor="middle" font-size="9" font-weight="700" fill="#334155" class="mono">FK</text><text x="1068" y="616" font-size="11" font-weight="500" fill="#334155" class="mono">offering_id</text><text x="1255" y="616" text-anchor="end" font-size="9.5" fill="#64748B">→offering</text>
+<rect x="1041" y="625" width="22" height="15" rx="3" fill="#E2E8F0"/><text x="1052" y="636" text-anchor="middle" font-size="9" font-weight="700" fill="#334155" class="mono">FK</text><text x="1068" y="636" font-size="11" font-weight="500" fill="#334155" class="mono">teacher_reviewer</text><text x="1255" y="636" text-anchor="end" font-size="9.5" fill="#64748B">→teacher</text>
+<text x="1052" y="656" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="1068" y="656" font-size="11" font-weight="500" fill="#334155" class="mono">exemption_type</text><text x="1255" y="656" text-anchor="end" font-size="9.5" fill="#64748B">免修/免听</text>
+<text x="1052" y="676" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="1068" y="676" font-size="11" font-weight="500" fill="#334155" class="mono">teacher_review</text><text x="1255" y="676" text-anchor="end" font-size="9.5" fill="#64748B">一级初审</text>
+<text x="1052" y="696" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="1068" y="696" font-size="11" font-weight="500" fill="#334155" class="mono">admin_review</text><text x="1255" y="696" text-anchor="end" font-size="9.5" fill="#64748B">二级终审</text>
+<text x="1052" y="716" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="1068" y="716" font-size="11" font-weight="500" fill="#334155" class="mono">approval_status</text><text x="1255" y="716" text-anchor="end" font-size="9.5" fill="#64748B">4态流转</text>
+
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="1281" y="502" width="230" height="316" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4"/>
+    <path d="M 1289 502 H 1503 Q 1511 502 1511 510 V 536 H 1281 V 510 Q 1281 502 1289 502 Z" fill="#9A3412"/>
+    <text x="1291" y="518" font-size="12.5" font-weight="700" fill="#FFFFFF" class="mono">course_schedule</text>
+    <text x="1291" y="532" font-size="10.5" fill="#CBD5E1">教学班排课表</text>
+    <rect x="1289" y="545" width="22" height="15" rx="3" fill="#DBEAFE"/><text x="1300" y="556" text-anchor="middle" font-size="9" font-weight="700" fill="#1D4ED8" class="mono">PK</text><text x="1316" y="556" font-size="11" font-weight="700" fill="#0F172A" class="mono">schedule_id</text><text x="1503" y="556" text-anchor="end" font-size="9.5" fill="#64748B">BIGINT自增</text>
+<rect x="1289" y="565" width="22" height="15" rx="3" fill="#E2E8F0"/><text x="1300" y="576" text-anchor="middle" font-size="9" font-weight="700" fill="#334155" class="mono">FK</text><text x="1316" y="576" font-size="11" font-weight="500" fill="#334155" class="mono">offering_id</text><text x="1503" y="576" text-anchor="end" font-size="9.5" fill="#64748B">→offering</text>
+<rect x="1289" y="585" width="22" height="15" rx="3" fill="#FEE2E2"/><text x="1300" y="596" text-anchor="middle" font-size="9" font-weight="700" fill="#B91C1C" class="mono">★</text><text x="1316" y="596" font-size="11" font-weight="700" fill="#B91C1C" class="mono">term_id</text><text x="1503" y="596" text-anchor="end" font-size="9.5" fill="#64748B">FK冗余加速</text>
+<rect x="1289" y="605" width="22" height="15" rx="3" fill="#E2E8F0"/><text x="1300" y="616" text-anchor="middle" font-size="9" font-weight="700" fill="#334155" class="mono">FK</text><text x="1316" y="616" font-size="11" font-weight="500" fill="#334155" class="mono">teacher_id</text><text x="1503" y="616" text-anchor="end" font-size="9.5" fill="#64748B">→teacher</text>
+<rect x="1289" y="625" width="22" height="15" rx="3" fill="#E2E8F0"/><text x="1300" y="636" text-anchor="middle" font-size="9" font-weight="700" fill="#334155" class="mono">FK</text><text x="1316" y="636" font-size="11" font-weight="500" fill="#334155" class="mono">classroom_id</text><text x="1503" y="636" text-anchor="end" font-size="9.5" fill="#64748B">→classroom</text>
+<text x="1300" y="656" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="1316" y="656" font-size="11" font-weight="500" fill="#334155" class="mono">start/end_week</text><text x="1503" y="656" text-anchor="end" font-size="9.5" fill="#64748B">1–25周</text>
+<text x="1300" y="676" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="1316" y="676" font-size="11" font-weight="500" fill="#334155" class="mono">week_type/day</text><text x="1503" y="676" text-anchor="end" font-size="9.5" fill="#64748B">全单双·1–7</text>
+<text x="1300" y="696" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="1316" y="696" font-size="11" font-weight="500" fill="#334155" class="mono">start/end_sec</text><text x="1503" y="696" text-anchor="end" font-size="9.5" fill="#64748B">1–12节</text>
+<text x="1300" y="716" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="1316" y="716" font-size="11" font-weight="500" fill="#334155" class="mono">6维冲突触发器</text><text x="1503" y="716" text-anchor="end" font-size="9.5" fill="#64748B">重叠判定</text>
+
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="1529" y="502" width="230" height="316" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4"/>
+    <path d="M 1537 502 H 1751 Q 1759 502 1759 510 V 536 H 1529 V 510 Q 1529 502 1537 502 Z" fill="#9A3412"/>
+    <text x="1539" y="518" font-size="12.5" font-weight="700" fill="#FFFFFF" class="mono">schedule_change</text>
+    <text x="1539" y="532" font-size="10.5" fill="#CBD5E1">调/停课审批表</text>
+    <rect x="1537" y="545" width="22" height="15" rx="3" fill="#DBEAFE"/><text x="1548" y="556" text-anchor="middle" font-size="9" font-weight="700" fill="#1D4ED8" class="mono">PK</text><text x="1564" y="556" font-size="11" font-weight="700" fill="#0F172A" class="mono">change_id</text><text x="1751" y="556" text-anchor="end" font-size="9.5" fill="#64748B">BIGINT自增</text>
+<rect x="1537" y="565" width="22" height="15" rx="3" fill="#E2E8F0"/><text x="1548" y="576" text-anchor="middle" font-size="9" font-weight="700" fill="#334155" class="mono">FK</text><text x="1564" y="576" font-size="11" font-weight="500" fill="#334155" class="mono">schedule_id</text><text x="1751" y="576" text-anchor="end" font-size="9.5" fill="#64748B">→schedule</text>
+<rect x="1537" y="585" width="22" height="15" rx="3" fill="#FEE2E2"/><text x="1548" y="596" text-anchor="middle" font-size="9" font-weight="700" fill="#B91C1C" class="mono">★</text><text x="1564" y="596" font-size="11" font-weight="700" fill="#B91C1C" class="mono">term_id</text><text x="1751" y="596" text-anchor="end" font-size="9.5" fill="#64748B">FK冗余</text>
+<rect x="1537" y="605" width="22" height="15" rx="3" fill="#E2E8F0"/><text x="1548" y="616" text-anchor="middle" font-size="9" font-weight="700" fill="#334155" class="mono">FK</text><text x="1564" y="616" font-size="11" font-weight="500" fill="#334155" class="mono">applicant_tch</text><text x="1751" y="616" text-anchor="end" font-size="9.5" fill="#64748B">→teacher</text>
+<rect x="1537" y="625" width="22" height="15" rx="3" fill="#FEE2E2"/><text x="1548" y="636" text-anchor="middle" font-size="9" font-weight="700" fill="#B91C1C" class="mono">★</text><text x="1564" y="636" font-size="11" font-weight="700" fill="#B91C1C" class="mono">orig_* (8列)</text><text x="1751" y="636" text-anchor="end" font-size="9.5" fill="#64748B">原排课快照</text>
+<text x="1548" y="656" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="1564" y="656" font-size="11" font-weight="500" fill="#334155" class="mono">new_* (8列)</text><text x="1751" y="656" text-anchor="end" font-size="9.5" fill="#64748B">目标方案</text>
+<text x="1548" y="676" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="1564" y="676" font-size="11" font-weight="500" fill="#334155" class="mono">change_type</text><text x="1751" y="676" text-anchor="end" font-size="9.5" fill="#64748B">调课/停课</text>
+<text x="1548" y="696" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="1564" y="696" font-size="11" font-weight="500" fill="#334155" class="mono">approval_status</text><text x="1751" y="696" text-anchor="end" font-size="9.5" fill="#64748B">3态审批</text>
+<text x="1548" y="716" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="1564" y="716" font-size="11" font-weight="500" fill="#334155" class="mono">审批通过原子同步</text><text x="1751" y="716" text-anchor="end" font-size="9.5" fill="#64748B">二次复核</text>
+
+  </g>
+  <path d="M 284 1021 L 264 1021" fill="none" stroke="#0D9488" stroke-width="1.7" marker-end="url(#arrow-teal)"/>
+  <path d="M 504 1021 L 524 1021" fill="none" stroke="#0D9488" stroke-width="1.7" marker-end="url(#arrow-teal)"/>
+  <path d="M 764 1021 L 744 1021" fill="none" stroke="#0D9488" stroke-width="1.7" marker-end="url(#arrow-teal)"/>
+  <path d="M 984 1021 L 1004 1021" fill="none" stroke="#0D9488" stroke-width="1.7" marker-end="url(#arrow-teal)"/>
+
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="936" width="220" height="180" rx="8" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.4"/>
+    <path d="M 52 936 H 256 Q 264 936 264 944 V 970 H 44 V 944 Q 44 936 52 936 Z" fill="#0F766E"/>
+    <text x="54" y="952" font-size="12.5" font-weight="700" fill="#FFFFFF" class="mono">sys_user</text>
+    <text x="54" y="966" font-size="10.5" fill="#CBD5E1">RBAC 系统账号表</text>
+    <rect x="52" y="979" width="22" height="15" rx="3" fill="#DBEAFE"/><text x="63" y="990" text-anchor="middle" font-size="9" font-weight="700" fill="#1D4ED8" class="mono">PK</text><text x="79" y="990" font-size="11" font-weight="700" fill="#0F172A" class="mono">user_id</text><text x="256" y="990" text-anchor="end" font-size="9.5" fill="#64748B">VC(32)</text>
+<rect x="52" y="999" width="22" height="15" rx="3" fill="#F3E8FF"/><text x="63" y="1010" text-anchor="middle" font-size="9" font-weight="700" fill="#6B21A8" class="mono">UK</text><text x="79" y="1010" font-size="11" font-weight="500" fill="#0F172A" class="mono">username</text><text x="256" y="1010" text-anchor="end" font-size="9.5" fill="#64748B">登录名</text>
+<rect x="52" y="1019" width="22" height="15" rx="3" fill="#E2E8F0"/><text x="63" y="1030" text-anchor="middle" font-size="9" font-weight="700" fill="#334155" class="mono">FK</text><text x="79" y="1030" font-size="11" font-weight="500" fill="#334155" class="mono">college_id</text><text x="256" y="1030" text-anchor="end" font-size="9.5" fill="#64748B">→college</text>
+<text x="63" y="1050" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="79" y="1050" font-size="11" font-weight="500" fill="#334155" class="mono">password_hash</text><text x="256" y="1050" text-anchor="end" font-size="9.5" fill="#64748B">CHAR(64)</text>
+<text x="63" y="1070" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="79" y="1070" font-size="11" font-weight="500" fill="#334155" class="mono">role_type/ref_id</text><text x="256" y="1070" text-anchor="end" font-size="9.5" fill="#64748B">业务绑定</text>
+
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="284" y="936" width="220" height="180" rx="8" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.4"/>
+    <path d="M 292 936 H 496 Q 504 936 504 944 V 970 H 284 V 944 Q 284 936 292 936 Z" fill="#0F766E"/>
+    <text x="294" y="952" font-size="12.5" font-weight="700" fill="#FFFFFF" class="mono">sys_user_role</text>
+    <text x="294" y="966" font-size="10.5" fill="#CBD5E1">用户-角色关联</text>
+    <rect x="458" y="942" width="38" height="18" rx="9" fill="#FEF3C7"/>
+    <text x="477.0" y="955" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">M:N</text>
+    <rect x="292" y="979" width="22" height="15" rx="3" fill="#DBEAFE"/><text x="303" y="990" text-anchor="middle" font-size="9" font-weight="700" fill="#1D4ED8" class="mono">PK</text><text x="319" y="990" font-size="11" font-weight="700" fill="#0F172A" class="mono">user_id</text><text x="496" y="990" text-anchor="end" font-size="9.5" fill="#64748B">复合PK+FK</text>
+<rect x="292" y="999" width="22" height="15" rx="3" fill="#DBEAFE"/><text x="303" y="1010" text-anchor="middle" font-size="9" font-weight="700" fill="#1D4ED8" class="mono">PK</text><text x="319" y="1010" font-size="11" font-weight="700" fill="#0F172A" class="mono">role_id</text><text x="496" y="1010" text-anchor="end" font-size="9.5" fill="#64748B">复合PK+FK</text>
+<text x="303" y="1030" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="319" y="1030" font-size="11" font-weight="500" fill="#334155" class="mono">granted_at</text><text x="496" y="1030" text-anchor="end" font-size="9.5" fill="#64748B">授权时间</text>
+<text x="303" y="1050" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="319" y="1050" font-size="11" font-weight="500" fill="#334155" class="mono">M:N 关联拆表</text><text x="496" y="1050" text-anchor="end" font-size="9.5" fill="#64748B">多角色扩展</text>
+
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="524" y="936" width="220" height="180" rx="8" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.4"/>
+    <path d="M 532 936 H 736 Q 744 936 744 944 V 970 H 524 V 944 Q 524 936 532 936 Z" fill="#0F766E"/>
+    <text x="534" y="952" font-size="12.5" font-weight="700" fill="#FFFFFF" class="mono">sys_role</text>
+    <text x="534" y="966" font-size="10.5" fill="#CBD5E1">RBAC 角色表</text>
+    <rect x="532" y="979" width="22" height="15" rx="3" fill="#DBEAFE"/><text x="543" y="990" text-anchor="middle" font-size="9" font-weight="700" fill="#1D4ED8" class="mono">PK</text><text x="559" y="990" font-size="11" font-weight="700" fill="#0F172A" class="mono">role_id</text><text x="736" y="990" text-anchor="end" font-size="9.5" fill="#64748B">VC(16)</text>
+<rect x="532" y="999" width="22" height="15" rx="3" fill="#F3E8FF"/><text x="543" y="1010" text-anchor="middle" font-size="9" font-weight="700" fill="#6B21A8" class="mono">UK</text><text x="559" y="1010" font-size="11" font-weight="500" fill="#0F172A" class="mono">role_code</text><text x="736" y="1010" text-anchor="end" font-size="9.5" fill="#64748B">唯一码</text>
+<text x="543" y="1030" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="559" y="1030" font-size="11" font-weight="500" fill="#334155" class="mono">role_name</text><text x="736" y="1030" text-anchor="end" font-size="9.5" fill="#64748B">教务/师/生</text>
+<text x="543" y="1050" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="559" y="1050" font-size="11" font-weight="500" fill="#334155" class="mono">3 类最小权限</text><text x="736" y="1050" text-anchor="end" font-size="9.5" fill="#64748B">6 脱敏视图</text>
+
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="764" y="936" width="220" height="180" rx="8" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.4"/>
+    <path d="M 772 936 H 976 Q 984 936 984 944 V 970 H 764 V 944 Q 764 936 772 936 Z" fill="#0F766E"/>
+    <text x="774" y="952" font-size="12.5" font-weight="700" fill="#FFFFFF" class="mono">sys_role_permission</text>
+    <text x="774" y="966" font-size="10.5" fill="#CBD5E1">角色-权限关联</text>
+    <rect x="938" y="942" width="38" height="18" rx="9" fill="#FEF3C7"/>
+    <text x="957.0" y="955" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">M:N</text>
+    <rect x="772" y="979" width="22" height="15" rx="3" fill="#DBEAFE"/><text x="783" y="990" text-anchor="middle" font-size="9" font-weight="700" fill="#1D4ED8" class="mono">PK</text><text x="799" y="990" font-size="11" font-weight="700" fill="#0F172A" class="mono">role_id</text><text x="976" y="990" text-anchor="end" font-size="9.5" fill="#64748B">复合PK+FK</text>
+<rect x="772" y="999" width="22" height="15" rx="3" fill="#DBEAFE"/><text x="783" y="1010" text-anchor="middle" font-size="9" font-weight="700" fill="#1D4ED8" class="mono">PK</text><text x="799" y="1010" font-size="11" font-weight="700" fill="#0F172A" class="mono">perm_id</text><text x="976" y="1010" text-anchor="end" font-size="9.5" fill="#64748B">复合PK+FK</text>
+<text x="783" y="1030" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="799" y="1030" font-size="11" font-weight="500" fill="#334155" class="mono">M:N 关联拆表</text><text x="976" y="1030" text-anchor="end" font-size="9.5" fill="#64748B">最小授权</text>
+<text x="783" y="1050" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="799" y="1050" font-size="11" font-weight="500" fill="#334155" class="mono">7/5/4 项授权</text><text x="976" y="1050" text-anchor="end" font-size="9.5" fill="#64748B">教务/师/生</text>
+
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="1004" y="936" width="220" height="180" rx="8" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.4"/>
+    <path d="M 1012 936 H 1216 Q 1224 936 1224 944 V 970 H 1004 V 944 Q 1004 936 1012 936 Z" fill="#0F766E"/>
+    <text x="1014" y="952" font-size="12.5" font-weight="700" fill="#FFFFFF" class="mono">sys_permission</text>
+    <text x="1014" y="966" font-size="10.5" fill="#CBD5E1">RBAC 权限点表</text>
+    <rect x="1012" y="979" width="22" height="15" rx="3" fill="#DBEAFE"/><text x="1023" y="990" text-anchor="middle" font-size="9" font-weight="700" fill="#1D4ED8" class="mono">PK</text><text x="1039" y="990" font-size="11" font-weight="700" fill="#0F172A" class="mono">perm_id</text><text x="1216" y="990" text-anchor="end" font-size="9.5" fill="#64748B">VC(32)</text>
+<rect x="1012" y="999" width="22" height="15" rx="3" fill="#F3E8FF"/><text x="1023" y="1010" text-anchor="middle" font-size="9" font-weight="700" fill="#6B21A8" class="mono">UK</text><text x="1039" y="1010" font-size="11" font-weight="500" fill="#0F172A" class="mono">perm_code</text><text x="1216" y="1010" text-anchor="end" font-size="9.5" fill="#64748B">mod:act</text>
+<text x="1023" y="1030" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="1039" y="1030" font-size="11" font-weight="500" fill="#334155" class="mono">perm_name</text><text x="1216" y="1030" text-anchor="end" font-size="9.5" fill="#64748B">权限名</text>
+<text x="1023" y="1050" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="1039" y="1050" font-size="11" font-weight="500" fill="#334155" class="mono">action_type</text><text x="1216" y="1050" text-anchor="end" font-size="9.5" fill="#64748B">R/W/A/S</text>
+<text x="1023" y="1070" text-anchor="middle" font-size="11" fill="#94A3B8">•</text><text x="1039" y="1070" font-size="11" font-weight="500" fill="#334155" class="mono">共 13 项权限点</text><text x="1216" y="1070" text-anchor="end" font-size="9.5" fill="#64748B">P01–P13</text>
+
+  </g>
+
+  <g>
+    <rect x="1274" y="936" width="484" height="40" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="1288" y="954" font-size="12" font-weight="700" fill="#1E293B">成员 B · 成绩管理（03_score，已合入）</text>
+    <text x="1288" y="970" font-size="11" fill="#475569">外键引用：enrollment(enrollment_id)、teacher(teacher_id)</text>
+
+    <rect x="1274" y="984" width="484" height="40" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="1288" y="1002" font-size="12" font-weight="700" fill="#1E293B">成员 C · 考试与教室（04_exam_room，已合入）</text>
+    <text x="1288" y="1018" font-size="11" fill="#475569">外键引用：course_offering、term、classroom、teacher、student、enrollment</text>
+
+    <rect x="1274" y="1032" width="484" height="40" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="1288" y="1050" font-size="12" font-weight="700" fill="#1E293B">成员 D · 毕设与评教（05_thesis_eval，待合入）</text>
+    <text x="1288" y="1066" font-size="11" fill="#475569">单向复用：student、teacher、term、course_offering、offering_teacher</text>
+
+    <rect x="1274" y="1080" width="484" height="40" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="1288" y="1098" font-size="12" font-weight="700" fill="#1E293B">成员 E · 学籍与师资 + 全组统稿（06_status_teacher，待合入）</text>
+    <text x="1288" y="1114" font-size="11" fill="#475569">单向复用：college、major、admin_class、student(预留学籍列)、teacher(职称/年龄)</text>
+  </g>
+
+  <rect x="26" y="1152" width="1748" height="58" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="46" y="1172" width="26" height="17" rx="3" fill="#DBEAFE"/>
+  <text x="59" y="1184" text-anchor="middle" font-size="10" font-weight="700" fill="#1D4ED8" class="mono">PK</text>
+  <text x="80" y="1185" font-size="12" fill="#334155">主键 / 复合主键</text>
+
+  <rect x="194" y="1172" width="26" height="17" rx="3" fill="#E2E8F0"/>
+  <text x="207" y="1184" text-anchor="middle" font-size="10" font-weight="700" fill="#334155" class="mono">FK</text>
+  <text x="228" y="1185" font-size="12" fill="#334155">外键参照</text>
+
+  <rect x="302" y="1172" width="26" height="17" rx="3" fill="#F3E8FF"/>
+  <text x="315" y="1184" text-anchor="middle" font-size="10" font-weight="700" fill="#6B21A8" class="mono">UK</text>
+  <text x="336" y="1185" font-size="12" fill="#334155">唯一约束</text>
+
+  <rect x="410" y="1172" width="26" height="17" rx="3" fill="#FEE2E2"/>
+  <text x="423" y="1184" text-anchor="middle" font-size="10" font-weight="700" fill="#B91C1C" class="mono">★</text>
+  <text x="444" y="1185" font-size="12" font-weight="600" fill="#991B1B">5 处有意识的反范式受控冗余（均配触发器 / 行锁 / CHECK / 快照一致性保障）</text>
+
+  <text x="1754" y="1185" text-anchor="end" font-size="11.5" fill="#64748B">箭头方向：子表外键 → 父表主键（主体满足 3NF / BCNF）</text>
+</svg>
