@@ -31,9 +31,9 @@ Test 2 自动失效的申请不能再次确认	PASS	1644	申请状态、第一�
 test_case	result
 Test 2 唯一已选中记录、同届申请失效、课题满员及导师拒绝	PASS
 student_id	selection_id	title_zh	teacher_id	status	applied_at	confirmed_at
-S009	23	校园数据质量巡检平台	T001	已选中	2026-12-01 16:17:10.325003	2026-12-01 16:17:10.336183
-S009	24	校园信息发布链路可靠性分析	T002	已失效	2026-12-01 16:17:10.327711	NULL
-S010	25	校园数据质量巡检平台	T001	未选中	2026-12-01 16:17:10.330313	NULL
+S009	23	校园数据质量巡检平台	T001	已选中	2026-12-01 16:21:38.442273	2026-12-01 16:21:38.446949
+S009	24	校园信息发布链路可靠性分析	T002	已失效	2026-12-01 16:21:38.443557	NULL
+S010	25	校园数据质量巡检平台	T001	未选中	2026-12-01 16:21:38.444783	NULL
 test_case	result
 Test 3 未定题名单共 7 人，包含被拒绝的 S010	PASS
 enrollment_grade	graduation_year	student_id	student_name	college_id	college_name	major_id	major_name	admin_class_id	class_name
@@ -49,11 +49,11 @@ Test 4 缺少定稿论文或查重通过记录时禁止评定成绩	PASS	1644	�
 test_case	result
 Test 4 五位优秀学生，包含 90.00 且排除 89.99	PASS
 graduation_year	student_id	student_name	college_id	college_name	major_id	major_name	topic_id	title_zh	title_en	teacher_id	teacher_name	final_score	score_comment	scored_at
-2027	S001	张宇轩	COL01	计算机学院	MAJ01	计算机科学与技术	1	面向校园的图书流通分析平台	Campus Library Circulation Analytics	T001	王建国	96.00	系统完整，实验与论证充分	2026-12-01 16:17:09.402064
-2027	S041	周浩宇	COL02	信息与通信工程学院	MAJ03	通信工程	9	移动网络覆盖质量可视化	Mobile Network Coverage Visualization	T008	周立新	95.00	系统完整，实验与论证充分	2026-12-01 16:17:09.741027
-2027	S003	李欣怡	COL01	计算机学院	MAJ01	计算机科学与技术	2	实验室预约与设备台账系统	Laboratory Booking and Equipment Registry	T002	李明华	93.50	系统完整，实验与论证充分	2026-12-01 16:17:09.465345
-2027	S021	陈欣怡	COL01	计算机学院	MAJ02	软件工程	5	课程小组协作看板	Course Team Collaboration Board	T005	赵静怡	92.00	系统完整，实验与论证充分	2026-12-01 16:17:09.591029
-2027	S005	陈浩宇	COL01	计算机学院	MAJ01	计算机科学与技术	3	低延迟日志检索服务	Low-Latency Log Retrieval Service	T003	张志远	90.00	系统完整，实验与论证充分	2026-12-01 16:17:09.504228
+2027	S001	张宇轩	COL01	计算机学院	MAJ01	计算机科学与技术	1	面向校园的图书流通分析平台	Campus Library Circulation Analytics	T001	王建国	96.00	系统完整，实验与论证充分	2026-12-01 16:21:37.980942
+2027	S041	周浩宇	COL02	信息与通信工程学院	MAJ03	通信工程	9	移动网络覆盖质量可视化	Mobile Network Coverage Visualization	T008	周立新	95.00	系统完整，实验与论证充分	2026-12-01 16:21:38.158239
+2027	S003	李欣怡	COL01	计算机学院	MAJ01	计算机科学与技术	2	实验室预约与设备台账系统	Laboratory Booking and Equipment Registry	T002	李明华	93.50	系统完整，实验与论证充分	2026-12-01 16:21:38.014468
+2027	S021	陈欣怡	COL01	计算机学院	MAJ02	软件工程	5	课程小组协作看板	Course Team Collaboration Board	T005	赵静怡	92.00	系统完整，实验与论证充分	2026-12-01 16:21:38.083159
+2027	S005	陈浩宇	COL01	计算机学院	MAJ01	计算机科学与技术	3	低延迟日志检索服务	Low-Latency Log Retrieval Service	T003	张志远	90.00	系统完整，实验与论证充分	2026-12-01 16:21:38.039536
 test_case	result	actual_error	actual_message
 Test 5 截止时间等于开始时间被拒绝	PASS	3819	Check constraint 'ck_te_eval_task_window' is violated.
 test_case	result	actual_error	actual_message
@@ -65,8 +65,8 @@ Test 5 已发布指标不可改写	PASS	1644	仅草稿任务允许维护评教�
 test_case	result
 Test 5 两题权重合计 100%，有效状态为未开始	PASS
 task_id	term_id	task_name	start_time	end_time	status	publisher_ref	item_no	category	prompt	max_score	weight_pct
-2	2026-1	评教发布验收任务	2026-12-08 16:17:10.360653	2026-12-15 16:17:10.360653	未开始	OFFICE-EVAL	1	教学准备	课程材料是否准备充分	10.00	45.000
-2	2026-1	评教发布验收任务	2026-12-08 16:17:10.360653	2026-12-15 16:17:10.360653	未开始	OFFICE-EVAL	2	教学反馈	教师反馈是否及时	20.00	55.000
+2	2026-1	评教发布验收任务	2026-12-08 16:21:38.456321	2026-12-15 16:21:38.456321	未开始	OFFICE-EVAL	1	教学准备	课程材料是否准备充分	10.00	45.000
+2	2026-1	评教发布验收任务	2026-12-08 16:21:38.456321	2026-12-15 16:21:38.456321	未开始	OFFICE-EVAL	2	教学反馈	教师反馈是否及时	20.00	55.000
 test_case	result
 Test 6 合讲样本 S019、S020 尚未提交	PASS
 test_case	result

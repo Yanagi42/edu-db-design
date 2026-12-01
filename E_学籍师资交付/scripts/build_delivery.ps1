@@ -229,12 +229,23 @@ __VERIFICATION_NOTE__
 三阶段合稿随成员文件重建。`SQL_manifest.csv` 逐份保存原始脚本规范化 UTF-8 LF SHA-256；生成时另做逐字节复制校验。本目录下 sql 内文件为原样交付副本，不修改 A/B/C/D 文件。终期验收以五人完整导入、独立 MySQL 复验记录及 A 终审为准。
 '@
 Write-Utf8 (Join-Path $dest '交付状态.md') ($deliveryStatus.Replace('__STATUS__',$status).Replace('__VERIFICATION_NOTE__',$verificationNote).Replace('__D_DOC__',$dDocStatus).Replace('__D_SQL__',$dSqlStatus).Replace('__D_REMARKS__',$dRemarks))
-# Keep the integrated folder portable: include only actual E verifier outputs (no fabricated screenshots).
-$resultSource=Join-Path $e 'results'
+# Keep the integrated folder portable: preserve members' original test evidence and E's actual re-verification outputs.
+# Do not rewrite or fabricate evidence. Matching names are allowed only when their contents are identical.
 $resultTarget=Join-Path $dest 'results'
-if(Test-Path -LiteralPath $resultSource){
+$resultHashes=@{}
+foreach($letter in 'A','B','C','D','E'){
+    if($null -eq $members[$letter]){continue}
+    $resultSource=Join-Path $members[$letter].FullName 'results'
+    if(!(Test-Path -LiteralPath $resultSource -PathType Container)){continue}
     New-Item -ItemType Directory -Force -Path $resultTarget | Out-Null
-    Get-ChildItem -LiteralPath $resultSource -File | Where-Object { $_.Extension -in '.tsv','.json','.txt' } | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $resultTarget $_.Name) -Force }
+    foreach($file in (Get-ChildItem -LiteralPath $resultSource -File | Where-Object {$_.Extension -in '.tsv','.json','.txt'})){
+        $hash=(Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash
+        if($resultHashes.ContainsKey($file.Name) -and $resultHashes[$file.Name] -ne $hash){throw "Conflicting test evidence filename: $($file.Name)"}
+        $resultHashes[$file.Name]=$hash
+        $targetResult=Join-Path $resultTarget $file.Name
+        Copy-Item -LiteralPath $file.FullName -Destination $targetResult -Force
+        if((Get-FileHash -LiteralPath $targetResult -Algorithm SHA256).Hash -ne $hash){throw "Test evidence copy mismatch: $($file.Name)"}
+    }
 }
 # Member A's aligned documents refer to high-resolution figures at figures/<filename>.
 # Preserve original diagram assets so relative references remain usable in the integrated documents.
