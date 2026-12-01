@@ -85,42 +85,42 @@ id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered
 1	SIMPLE	e	NULL	ref	uk_enroll_student_offering,idx_enroll_offering	idx_enroll_offering	66	const	500	50.00	Using where; Using filesort
 1	SIMPLE	s	NULL	eq_ref	PRIMARY	PRIMARY	66	edu_system.e.student_id	1	100.00	NULL
 EXPLAIN
--> Limit: 50 row(s)  (cost=262 rows=50) (actual time=2.36..2.59 rows=50 loops=1)
-    -> Nested loop inner join  (cost=262 rows=500) (actual time=2.36..2.58 rows=50 loops=1)
-        -> Sort: e.enroll_time DESC  (cost=150 rows=500) (actual time=2.34..2.34 rows=50 loops=1)
-            -> Filter: (e.`status` = '已选')  (cost=150 rows=500) (actual time=0.289..2.11 rows=400 loops=1)
-                -> Index lookup on e using idx_enroll_offering (offering_id='BO0015')  (cost=150 rows=500) (actual time=0.28..1.95 rows=500 loops=1)
-        -> Single-row index lookup on s using PRIMARY (student_id=e.student_id)  (cost=0.25 rows=1) (actual time=0.00444..0.0045 rows=1 loops=50)
+-> Limit: 50 row(s)  (cost=262 rows=50) (actual time=1.5..1.64 rows=50 loops=1)
+    -> Nested loop inner join  (cost=262 rows=500) (actual time=1.5..1.63 rows=50 loops=1)
+        -> Sort: e.enroll_time DESC  (cost=150 rows=500) (actual time=1.48..1.48 rows=50 loops=1)
+            -> Filter: (e.`status` = '已选')  (cost=150 rows=500) (actual time=0.169..1.33 rows=400 loops=1)
+                -> Index lookup on e using idx_enroll_offering (offering_id='BO0015')  (cost=150 rows=500) (actual time=0.162..1.22 rows=500 loops=1)
+        -> Single-row index lookup on s using PRIMARY (student_id=e.student_id)  (cost=0.25 rows=1) (actual time=0.00262..0.00266 rows=1 loops=50)
 
 section_title
 === [BEFORE Q2] 全校某时间窗口内有效选课各教学班热度统计（优化前） ===
 id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
-1	SIMPLE	enrollment	NULL	index	uk_enroll_student_offering,idx_enroll_offering	idx_enroll_offering	66	NULL	50272	16.66	Using where
+1	SIMPLE	enrollment	NULL	index	uk_enroll_student_offering,idx_enroll_offering	idx_enroll_offering	66	NULL	48871	16.66	Using where
 EXPLAIN
--> Group aggregate: count(0)  (cost=5921 rows=94) (actual time=86.8..156 rows=27 loops=1)
-    -> Filter: ((enrollment.`status` = '已选') and (enrollment.enroll_time >= TIMESTAMP'2026-08-25 00:00:00'))  (cost=5083 rows=8378) (actual time=84.1..155 rows=6067 loops=1)
-        -> Index scan on enrollment using idx_enroll_offering  (cost=5083 rows=50272) (actual time=2.53..137 rows=50122 loops=1)
+-> Group aggregate: count(0)  (cost=5758 rows=91) (actual time=48.3..85.5 rows=27 loops=1)
+    -> Filter: ((enrollment.`status` = '已选') and (enrollment.enroll_time >= TIMESTAMP'2026-08-25 00:00:00'))  (cost=4943 rows=8144) (actual time=46.9..84.5 rows=6067 loops=1)
+        -> Index scan on enrollment using idx_enroll_offering  (cost=4943 rows=48871) (actual time=1.33..75 rows=50122 loops=1)
 
 section_title
 === [BEFORE Q3] 某学期某教室正常排课有序查询（优化前） ===
 id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
 1	SIMPLE	course_schedule	NULL	index_merge	idx_sched_term,idx_sched_classroom	idx_sched_term,idx_sched_classroom	66,66	NULL	41	33.32	Using intersect(idx_sched_term,idx_sched_classroom); Using where; Using filesort
 EXPLAIN
--> Sort: course_schedule.day_of_week, course_schedule.start_section  (cost=17.5 rows=41) (actual time=1.39..1.39 rows=2 loops=1)
-    -> Filter: ((course_schedule.schedule_status = '正常') and (course_schedule.classroom_id = 'R001') and (course_schedule.term_id = 'BM-T01'))  (cost=17.5 rows=41) (actual time=1.34..1.38 rows=2 loops=1)
-        -> Intersect rows sorted by row ID  (cost=17.5 rows=41) (actual time=0.112..1.33 rows=192 loops=1)
-            -> Index range scan on course_schedule using idx_sched_term over (term_id = 'BM-T01')  (cost=1.6 rows=600) (actual time=0.058..0.389 rows=587 loops=1)
-            -> Index range scan on course_schedule using idx_sched_classroom over (classroom_id = 'R001')  (cost=2.05 rows=802) (actual time=0.0279..0.443 rows=802 loops=1)
+-> Sort: course_schedule.day_of_week, course_schedule.start_section  (cost=17.5 rows=41) (actual time=1.35..1.35 rows=2 loops=1)
+    -> Filter: ((course_schedule.schedule_status = '正常') and (course_schedule.classroom_id = 'R001') and (course_schedule.term_id = 'BM-T01'))  (cost=17.5 rows=41) (actual time=1.29..1.33 rows=2 loops=1)
+        -> Intersect rows sorted by row ID  (cost=17.5 rows=41) (actual time=0.103..1.29 rows=192 loops=1)
+            -> Index range scan on course_schedule using idx_sched_term over (term_id = 'BM-T01')  (cost=1.6 rows=600) (actual time=0.0571..0.384 rows=587 loops=1)
+            -> Index range scan on course_schedule using idx_sched_classroom over (classroom_id = 'R001')  (cost=2.05 rows=802) (actual time=0.021..0.431 rows=802 loops=1)
 
 section_title
 === [BEFORE Q4] 某学期已通过调/停课按教师分组统计（优化前） ===
 id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
 1	SIMPLE	schedule_change	NULL	ref	idx_sc_term,idx_sc_applicant	idx_sc_term	66	const	1500	33.33	Using where; Using temporary
 EXPLAIN
--> Table scan on <temporary>  (actual time=8.87..8.87 rows=3 loops=1)
-    -> Aggregate using temporary table  (actual time=8.87..8.87 rows=3 loops=1)
-        -> Filter: (schedule_change.approval_status = '已通过')  (cost=267 rows=500) (actual time=0.536..8.08 rows=500 loops=1)
-            -> Index lookup on schedule_change using idx_sc_term (term_id='BM-T01')  (cost=267 rows=1500) (actual time=0.534..7.69 rows=1500 loops=1)
+-> Table scan on <temporary>  (actual time=5.58..5.58 rows=3 loops=1)
+    -> Aggregate using temporary table  (actual time=5.58..5.58 rows=3 loops=1)
+        -> Filter: (schedule_change.approval_status = '已通过')  (cost=267 rows=500) (actual time=0.304..5.13 rows=500 loops=1)
+            -> Index lookup on schedule_change using idx_sc_term (term_id='BM-T01')  (cost=267 rows=1500) (actual time=0.302..4.89 rows=1500 loops=1)
 
 Table	Op	Msg_type	Msg_text
 edu_system.enrollment	analyze	status	OK
@@ -132,37 +132,37 @@ id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered
 1	SIMPLE	e	NULL	ref	uk_enroll_student_offering,idx_enroll_offering,idx_enroll_off_status_time,idx_enroll_status_time_off	idx_enroll_off_status_time	67	const,const	400	100.00	Using where; Using index
 1	SIMPLE	s	NULL	eq_ref	PRIMARY	PRIMARY	66	edu_system.e.student_id	1	100.00	NULL
 EXPLAIN
--> Limit: 50 row(s)  (cost=188 rows=50) (actual time=0.0504..0.225 rows=50 loops=1)
-    -> Nested loop inner join  (cost=188 rows=400) (actual time=0.0497..0.218 rows=50 loops=1)
-        -> Filter: (e.`status` = '已选')  (cost=48 rows=400) (actual time=0.0356..0.0765 rows=50 loops=1)
-            -> Covering index lookup on e using idx_enroll_off_status_time (offering_id='BO0015', status='已选')  (cost=48 rows=400) (actual time=0.0334..0.0633 rows=50 loops=1)
-        -> Single-row index lookup on s using PRIMARY (student_id=e.student_id)  (cost=0.25 rows=1) (actual time=0.00252..0.00256 rows=1 loops=50)
+-> Limit: 50 row(s)  (cost=188 rows=50) (actual time=0.0486..0.224 rows=50 loops=1)
+    -> Nested loop inner join  (cost=188 rows=400) (actual time=0.048..0.218 rows=50 loops=1)
+        -> Filter: (e.`status` = '已选')  (cost=48 rows=400) (actual time=0.0348..0.0759 rows=50 loops=1)
+            -> Covering index lookup on e using idx_enroll_off_status_time (offering_id='BO0015', status='已选')  (cost=48 rows=400) (actual time=0.0327..0.0622 rows=50 loops=1)
+        -> Single-row index lookup on s using PRIMARY (student_id=e.student_id)  (cost=0.25 rows=1) (actual time=0.00253..0.00258 rows=1 loops=50)
 
 section_title
 === [AFTER Q2] 全校某时间窗口内有效选课各教学班热度统计（优化后） ===
 id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
 1	SIMPLE	enrollment	NULL	range	uk_enroll_student_offering,idx_enroll_offering,idx_enroll_off_status_time,idx_enroll_status_time_off	idx_enroll_status_time_off	6	NULL	10918	100.00	Using where; Using index; Using temporary
 EXPLAIN
--> Table scan on <temporary>  (actual time=9.24..9.24 rows=27 loops=1)
-    -> Aggregate using temporary table  (actual time=9.24..9.24 rows=27 loops=1)
-        -> Filter: ((enrollment.`status` = '已选') and (enrollment.enroll_time >= TIMESTAMP'2026-08-25 00:00:00'))  (cost=2291 rows=10918) (actual time=0.227..5.14 rows=6067 loops=1)
-            -> Covering index range scan on enrollment using idx_enroll_status_time_off over (status = '已选' AND '2026-08-25 00:00:00' <= enroll_time)  (cost=2291 rows=10918) (actual time=0.222..3.21 rows=6067 loops=1)
+-> Table scan on <temporary>  (actual time=7.5..7.51 rows=27 loops=1)
+    -> Aggregate using temporary table  (actual time=7.5..7.5 rows=27 loops=1)
+        -> Filter: ((enrollment.`status` = '已选') and (enrollment.enroll_time >= TIMESTAMP'2026-08-25 00:00:00'))  (cost=2291 rows=10918) (actual time=0.213..4.21 rows=6067 loops=1)
+            -> Covering index range scan on enrollment using idx_enroll_status_time_off over (status = '已选' AND '2026-08-25 00:00:00' <= enroll_time)  (cost=2291 rows=10918) (actual time=0.21..2.56 rows=6067 loops=1)
 
 section_title
 === [AFTER Q3] 某学期某教室正常排课有序查询（优化后） ===
 id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
 1	SIMPLE	course_schedule	NULL	ref	idx_sched_term,idx_sched_classroom,idx_sched_term_room_status_time,idx_sched_term_teacher_status_time	idx_sched_term_room_status_time	133	const,const,const	2	100.00	Using index condition
 EXPLAIN
--> Index lookup on course_schedule using idx_sched_term_room_status_time (term_id='BM-T01', classroom_id='R001', schedule_status='正常'), with index condition: (course_schedule.schedule_status = '正常')  (cost=0.7 rows=2) (actual time=0.0356..0.0383 rows=2 loops=1)
+-> Index lookup on course_schedule using idx_sched_term_room_status_time (term_id='BM-T01', classroom_id='R001', schedule_status='正常'), with index condition: (course_schedule.schedule_status = '正常')  (cost=0.7 rows=2) (actual time=0.0317..0.0344 rows=2 loops=1)
 
 section_title
 === [AFTER Q4] 某学期已通过调/停课按教师分组统计（优化后） ===
 id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
 1	SIMPLE	schedule_change	NULL	ref	idx_sc_term,idx_sc_applicant,idx_sc_term_status_teacher_type	idx_sc_term_status_teacher_type	67	const,const	500	100.00	Using where; Using index
 EXPLAIN
--> Group aggregate: count(0), sum((schedule_change.change_type = '调课'))  (cost=109 rows=17) (actual time=0.229..0.574 rows=3 loops=1)
-    -> Filter: (schedule_change.approval_status = '已通过')  (cost=59.5 rows=500) (actual time=0.0604..0.446 rows=500 loops=1)
-        -> Covering index lookup on schedule_change using idx_sc_term_status_teacher_type (term_id='BM-T01', approval_status='已通过')  (cost=59.5 rows=500) (actual time=0.0589..0.337 rows=500 loops=1)
+-> Group aggregate: count(0), sum((schedule_change.change_type = '调课'))  (cost=109 rows=17) (actual time=0.223..0.52 rows=3 loops=1)
+    -> Filter: (schedule_change.approval_status = '已通过')  (cost=59.5 rows=500) (actual time=0.0606..0.399 rows=500 loops=1)
+        -> Covering index lookup on schedule_change using idx_sc_term_status_teacher_type (term_id='BM-T01', approval_status='已通过')  (cost=59.5 rows=500) (actual time=0.0593..0.296 rows=500 loops=1)
 
 Table	Op	Msg_type	Msg_text
 edu_system.enrollment	analyze	status	OK

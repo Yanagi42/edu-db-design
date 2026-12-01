@@ -1,6 +1,6 @@
-﻿# Generate an integrated delivery from the current repository. Only writes below E.
+# Generate an integrated delivery from the current repository. Only writes below E.
 [CmdletBinding()]
-param()
+param([switch]$RequireAll)
 $ErrorActionPreference = 'Stop'
 $e = Split-Path $PSScriptRoot -Parent
 $root = Split-Path $e -Parent
@@ -38,7 +38,23 @@ if ($dReady) {
     foreach ($name in $dNames) { if (!(Test-Path -LiteralPath (Join-Path $members['D'].FullName "sql/$name"))) { $dReady=$false } }
     foreach ($stage in '01','02','03') { if ($null -eq (Find-Doc $members['D'] $stage)) { $dReady=$false } }
 }
-$status = if ($dReady) { 'A/B/C/D/E 文件已收齐；仍须以实际复验结果为准。' } else { '当前 A/B/C/E 已汇总；D 的 05 SQL 与三阶段材料未齐，不能称为最终全组交付。' }
+$dErFragment=Join-Path $e 'docs/global_er_D.txt'
+if ($RequireAll -and !$dReady) { throw 'Final delivery requires all five members, including all three 05 SQL files and the three D stage documents.' }
+if ($RequireAll) {
+    foreach ($letter in 'A','B','C','D','E') {
+        foreach ($stage in '01','02','03') {
+            if ($null -eq (Find-Doc $members[$letter] $stage)) { throw "Final delivery is missing member ${letter}'s stage $stage document." }
+        }
+    }
+}
+if ($dReady -and !(Test-Path -LiteralPath $dErFragment -PathType Leaf)) { throw 'Review D documentation and its DDL, then supply the audited global_er_D.txt relationship fragment before building the complete package.' }
+$status = if ($dReady) { 'A/B/C/D/E 五个成员的三阶段文档及 01–07 脚本均已收齐；验收以本次真实复验记录为准。' } else { '当前汇总范围为 A/B/C/E；终期完整导入与验收须以全部成员文件为前提。' }
+$dDocStatus=if($dReady){'已收齐'}else{'不在当前基线'}
+$dSqlStatus=if($dReady){'05'}else{'不在当前基线'}
+$dRemarks=if($dReady){'依据 D 原始文档和 05 脚本复验'}else{'不计入当前验收范围'}
+$dInterface=if($dReady){'D 提供 05（毕设和评教）'}else{'D 的 05 不在当前基线'}
+$entryInstructions=if($dReady){'进入后执行 `SOURCE 00_import_all.sql;`，按 01–07 顺序完整导入；仅需不含优化的基线时执行 `SOURCE 00_import_available.sql;`。'}else{'进入后执行 `SOURCE 00_import_available.sql;`。需要含 07 时改用 `SOURCE 00_import_available_with_07.sql;`；当前不是完整交付入口。'}
+$dTestInstructions=if($dReady){'D 使用 `05_thesis_eval_test.sql`，按其原始说明在独立基线上执行。'}else{'未包含在当前基线的模块不计入复验结果。'}
 $baseline = [System.Collections.Generic.List[string]]::new()
 $manifest = [System.Collections.Generic.List[object]]::new()
 function Copy-Sql([string]$Letter,[string]$Name,[string]$Kind) {
@@ -66,7 +82,20 @@ foreach ($n in '06_status_teacher_ddl.sql','06_status_teacher_integration.sql','
 Copy-Sql 'E' '06_status_teacher_test.sql' 'test-independent'
 Copy-Sql 'E' '06_status_teacher_integration_test.sql' 'test-after-E'
 Copy-Sql 'A' '07_opt_rbac.sql' 'optional-optimization-test'
-$manifest | Export-Csv -LiteralPath (Join-Path $dest 'SQL_manifest.csv') -NoTypeInformation -Encoding UTF8
+$manifestPath=Join-Path $dest 'SQL_manifest.csv'
+$manifest | Export-Csv -LiteralPath $manifestPath -NoTypeInformation -Encoding UTF8
+$summaryPath=Join-Path $e 'results/verification_summary.json'
+$verificationNote='本次脚本内容的完整实测状态以独立 MySQL 复验记录为准。'
+if(Test-Path -LiteralPath $summaryPath -PathType Leaf){
+    $verification=Get-Content -LiteralPath $summaryPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    $sameManifest=$verification.package_manifest_sha256 -eq (Get-FileHash -LiteralPath $manifestPath -Algorithm SHA256).Hash
+    if($dReady -and $sameManifest -and $verification.successful -and $verification.complete_package_verified -and $verification.d_test_verified){
+        $status='A/B/C/D/E 五人材料齐备，01–07 完整导入与五人独立复验均已通过。'
+        $verificationNote="完整包复验时间：$($verification.date)；$($verification.mysql_version)。复验的 manifest 与本次交付一致，原始输出见 results/。"
+    }elseif(!$dReady -and $sameManifest -and $verification.successful){
+        $verificationNote="当前可用基线复验通过（$($verification.date)），不等同于五人终期整包验收。"
+    }
+}
 
 $entry = "-- 从本 sql 目录启动 MySQL 8 客户端；仅用于新建课设测试库。`n-- $status`n" + (($baseline | ForEach-Object {"SOURCE $_;"}) -join "`n") + "`n"
 Write-Utf8 (Join-Path $sqlDir '00_import_available.sql') $entry
@@ -74,7 +103,7 @@ Write-Utf8 (Join-Path $sqlDir '00_import_available_with_07.sql') ($entry+"SOURCE
 if ($dReady) { Write-Utf8 (Join-Path $sqlDir '00_import_all.sql') ($entry+"SOURCE 07_opt_rbac.sql;`n") }
 elseif (Test-Path -LiteralPath (Join-Path $sqlDir '00_import_all.sql')) {
     # Avoid a stale all-module entry misleading users; overwrite with explicit failure rather than deleting files.
-    Write-Utf8 (Join-Path $sqlDir '00_import_all.sql') "-- D 未齐，完整导入入口不可用。请使用 00_import_available.sql。`nSIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='D module missing';`n"
+    Write-Utf8 (Join-Path $sqlDir '00_import_all.sql') "-- 当前不是完整五人交付，完整导入入口不可用。请使用 00_import_available.sql。`nSIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Full delivery incomplete';`n"
 }
 Write-Utf8 (Join-Path $sqlDir '00_test_E.sql') "-- 仅在独立、完整可用模块基线中执行一次。`nSOURCE 06_status_teacher_test.sql;`nSOURCE 06_status_teacher_integration_test.sql;`n"
 $sqlReadme = @'
@@ -90,13 +119,13 @@ __STATUS__
 mysql -u root -p --default-character-set=utf8mb4
 ```
 
-进入后执行 `SOURCE 00_import_available.sql;`。需要含 07 时改用 `SOURCE 00_import_available_with_07.sql;`；D 文件齐备时可使用 `00_import_all.sql`。未齐则不能宣称全项目完整导入。
+__ENTRY_INSTRUCTIONS__
 
-每个成员的测试应在独立基线执行：A 的 `02_course_test.sql` 从 A 的 01/02 基线开始；B/C 各自使用 A 与对应模块基线；E 可以在全可用模块基线上执行 `SOURCE 00_test_E.sql;`。不要将测试脚本当作常规生产初始化。A 的测试会改动选课与排课、B 测试会审批更正，E 测试会批准学籍和师资异动。D 的测试待其提交时按其说明运行。不要使用 `--force` 忽略错误。
+每个成员的测试应在独立基线执行：A 的 `02_course_test.sql` 从 A 的 01/02 基线开始；B/C 各自使用 A 与对应模块基线；E 可以在全可用模块基线上执行 `SOURCE 00_test_E.sql;`。不要将测试脚本当作常规生产初始化。A 的测试会改动选课与排课、B 测试会审批更正，E 测试会批准学籍和师资异动。__D_TEST_INSTRUCTIONS__不要使用 `--force` 忽略错误。
 
 Windows 用户亦可运行 E 的 `scripts/verify_local.ps1` 自动建立隔离的 MySQL 实例、执行验收与保存实际输出。
 '@
-Write-Utf8 (Join-Path $sqlDir 'README.md') ($sqlReadme.Replace('__STATUS__',$status))
+Write-Utf8 (Join-Path $sqlDir 'README.md') ($sqlReadme.Replace('__STATUS__',$status).Replace('__ENTRY_INSTRUCTIONS__',$entryInstructions).Replace('__D_TEST_INSTRUCTIONS__',$dTestInstructions))
 
 # 合稿只新增 E 文件；保留各组原文，将原有标题下移一级并注明来源。
 function Nest-Markdown([string]$Text) {
@@ -147,10 +176,20 @@ erDiagram
   学生 ||--o{ 学籍异动申请 : 申请
   行政班级 o|--o{ 学籍异动申请 : 目标班
   教师 ||--o{ 教师变更申请 : 申请
+__D_ER_RELATIONSHIPS__
 ```
 
-教室借用的学生/教师申请人二选一。学籍毕业资格、排课与占用、学分统计属于派生业务结果而非重复主表。D 的毕设课题、选题、过程/变更审批与评教发布、教师评分、统计需接入公共学生、教师、教学班、合讲关系；具体实体及基数以 D 的独立稿为准，当前不编造其实现。
+教室借用的学生/教师申请人二选一。学籍毕业资格、排课与占用、学分统计属于派生业务结果而非重复主表。__D_ER_NOTE__
 '@
+if($dReady){
+    $dEdges=[IO.File]::ReadAllText($dErFragment,$utf8).TrimEnd()
+    if([string]::IsNullOrWhiteSpace($dEdges) -or $dEdges -match '```|(?m)^\s*erDiagram'){throw 'D E-R fragment must contain only relationship/entity lines, without a Mermaid fence.'}
+    $dErNote='毕设和评教部分依据 D 的实际关系模型及 05 DDL 校核，共含毕设 6 表和评教 4 表；限选专业与评分明细为多对多联系实体。毕设选题保留历史，一名学生每届至多有一条已选中关系；导师变更的新选题在终审通过前可空，且新选题外键唯一。评教通过修读记录与授课关系的复合外键关联学生、教学班、被评教师，不重复设置这些共享实体；教务员审核及发布以审计标识留痕，不另绘未经公共底座定义的实体或外键。'
+}else{
+    $dEdges=''
+    $dErNote='全局图仅覆盖本次输入基线中的实体。'
+}
+$globalER=$globalER.Replace('__D_ER_RELATIONSHIPS__',$dEdges).Replace('__D_ER_NOTE__',$dErNote)
 $names = [ordered]@{'01'='需求分析文档';'02'='系统设计文档';'03'='测试文档'}
 foreach ($stage in $names.Keys) {
     $title=$names[$stage]
@@ -161,8 +200,8 @@ foreach ($stage in $names.Keys) {
     [void]$sb.AppendLine('数据库 edu_system，MySQL 8.0.16+，InnoDB / utf8mb4_0900_ai_ci；公共实体与时间口径由 A 定义，模块不修改他人原表结构。合稿保留各组原始论证及结果，以下各模块章节注明来源。')
     [void]$sb.AppendLine('跨模块争议：先修修读与及格的口径、历史学分、身份行隔离、进行中活动的异动处理、D 毕设完整毕业条件均须统一确认；不将文档中的理想安全模型当作已做账号隔离实测。课程测试会改变基线，验收各组宜用独立实例/基线。')
     if ($stage -eq '01') {[void]$sb.AppendLine($globalER)}
-    if ($stage -eq '02') {[void]$sb.AppendLine("`n## 物理接口统一`n关系模式与数据字典按后续各组章节查阅。A 提供 01/02 及 07，B 提供 03，C 提供 04，D 提供 05（待齐），E 提供 06 及 B/C 只读适配。完整文件名和原样复制哈希见 SQL_manifest.csv。")}
-    if ($stage -eq '03') {[void]$sb.AppendLine("`n## 实测来源说明`nA/B/C 模块原报告中的实测属于原成员；E 同机复验记录位于 E/results。D 待交付，因此不统计为已验证。测试与初始化区别说明见 sql/README.md。")}
+    if ($stage -eq '02') {[void]$sb.AppendLine("`n## 物理接口统一`n关系模式与数据字典按后续各组章节查阅。A 提供 01/02 及 07，B 提供 03，C 提供 04，$dInterface，E 提供 06 及 B/C 只读适配。完整文件名和原样复制哈希见 SQL_manifest.csv。")}
+    if ($stage -eq '03') {[void]$sb.AppendLine("`n## 实测来源说明`n各模块原报告中的实测属于原成员；本机复验原始输出与实际测试范围以 results/verification_summary.json 为准。$verificationNote 测试与初始化区别说明见 sql/README.md。")}
     foreach ($letter in 'A','B','C','D','E') {
         [void]$sb.AppendLine("`n## 成员 $letter")
         $file=Find-Doc $members[$letter] $stage
@@ -177,23 +216,54 @@ $deliveryStatus = @'
 
 __STATUS__
 
+__VERIFICATION_NOTE__
+
 | 成员 | 需求/设计/测试 | SQL | 备注 |
 |---|---|---|---|
 | A | 已收齐 | 01、02、07 | 保留原文件；07 独立大样本测试 |
 | B | 已收齐 | 03 | 保留原文件及接口审查 |
 | C | 已收齐 | 04 | 保留原文件与实测 |
-| D | __D_DOC__ | __D_SQL__ | 未齐时不声明完整验收 |
+| D | __D_DOC__ | __D_SQL__ | __D_REMARKS__ |
 | E | 已完成 | 06 | 独立模块与 B/C 适配、真实自动断言 |
 
-三阶段合稿随成员文件重建。`SQL_manifest.csv` 逐份保存原始脚本规范化 UTF-8 LF SHA-256；生成时另做逐字节复制校验。本目录下 sql 内文件为原样交付副本，不修改 A/B/C/D 文件。D 到齐后重跑构建脚本及独立 MySQL 复验，由 A 终审确认。
+三阶段合稿随成员文件重建。`SQL_manifest.csv` 逐份保存原始脚本规范化 UTF-8 LF SHA-256；生成时另做逐字节复制校验。本目录下 sql 内文件为原样交付副本，不修改 A/B/C/D 文件。终期验收以五人完整导入、独立 MySQL 复验记录及 A 终审为准。
 '@
-Write-Utf8 (Join-Path $dest '交付状态.md') ($deliveryStatus.Replace('__STATUS__',$status).Replace('__D_DOC__',$(if($dReady){'已收齐'}else{'待齐'})).Replace('__D_SQL__',$(if($dReady){'05'}else{'05 待齐'})))
-# Keep the integrated folder portable: include only actual E verifier outputs (no fabricated screenshots).
-$resultSource=Join-Path $e 'results'
+Write-Utf8 (Join-Path $dest '交付状态.md') ($deliveryStatus.Replace('__STATUS__',$status).Replace('__VERIFICATION_NOTE__',$verificationNote).Replace('__D_DOC__',$dDocStatus).Replace('__D_SQL__',$dSqlStatus).Replace('__D_REMARKS__',$dRemarks))
+# Keep the integrated folder portable: preserve members' original test evidence and E's actual re-verification outputs.
+# Do not rewrite or fabricate evidence. Matching names are allowed only when their contents are identical.
 $resultTarget=Join-Path $dest 'results'
-if(Test-Path -LiteralPath $resultSource){
+$resultHashes=@{}
+foreach($letter in 'A','B','C','D','E'){
+    if($null -eq $members[$letter]){continue}
+    $resultSource=Join-Path $members[$letter].FullName 'results'
+    if(!(Test-Path -LiteralPath $resultSource -PathType Container)){continue}
     New-Item -ItemType Directory -Force -Path $resultTarget | Out-Null
-    Get-ChildItem -LiteralPath $resultSource -File | Where-Object { $_.Extension -in '.tsv','.json','.txt' } | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $resultTarget $_.Name) -Force }
+    foreach($file in (Get-ChildItem -LiteralPath $resultSource -File | Where-Object {$_.Extension -in '.tsv','.json','.txt'})){
+        $hash=(Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash
+        if($resultHashes.ContainsKey($file.Name) -and $resultHashes[$file.Name] -ne $hash){throw "Conflicting test evidence filename: $($file.Name)"}
+        $resultHashes[$file.Name]=$hash
+        $targetResult=Join-Path $resultTarget $file.Name
+        Copy-Item -LiteralPath $file.FullName -Destination $targetResult -Force
+        if((Get-FileHash -LiteralPath $targetResult -Algorithm SHA256).Hash -ne $hash){throw "Test evidence copy mismatch: $($file.Name)"}
+    }
+}
+# Member A's aligned documents refer to high-resolution figures at figures/<filename>.
+# Preserve original diagram assets so relative references remain usable in the integrated documents.
+$figureTarget=Join-Path $dest 'figures'
+$figureHashes=@{}
+foreach($letter in 'A','B','C','D','E'){
+    if($null -eq $members[$letter]){continue}
+    $figureSource=Join-Path $members[$letter].FullName 'docs/figures'
+    if(!(Test-Path -LiteralPath $figureSource -PathType Container)){continue}
+    New-Item -ItemType Directory -Force -Path $figureTarget | Out-Null
+    foreach($figure in (Get-ChildItem -LiteralPath $figureSource -File | Where-Object {$_.Extension -in '.png','.svg','.jpg','.jpeg','.pdf'})){
+        $hash=(Get-FileHash -LiteralPath $figure.FullName -Algorithm SHA256).Hash
+        if($figureHashes.ContainsKey($figure.Name) -and $figureHashes[$figure.Name] -ne $hash){throw "Conflicting figure filename: $($figure.Name)"}
+        $figureHashes[$figure.Name]=$hash
+        $targetFigure=Join-Path $figureTarget $figure.Name
+        Copy-Item -LiteralPath $figure.FullName -Destination $targetFigure -Force
+        if((Get-FileHash -LiteralPath $targetFigure -Algorithm SHA256).Hash -ne $hash){throw "Figure copy mismatch: $($figure.Name)"}
+    }
 }
 Write-Host "Generated integration delivery: $dest"
 Write-Host $status

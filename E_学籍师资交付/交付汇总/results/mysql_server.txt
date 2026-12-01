@@ -1,9 +1,9 @@
-2026-12-01T06:38:27.250717Z 0 [System] [MY-010116] [Server] C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqld.exe (mysqld 8.0.43) starting as process 22448
-2026-12-01T06:38:27.293057Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
-2026-12-01T06:38:28.395029Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
-2026-12-01T06:38:28.914251Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
-2026-12-01T06:38:28.917411Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
-2026-12-01T06:38:28.986360Z 0 [System] [MY-010931] [Server] C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqld.exe: ready for connections. Version: '8.0.43'  socket: ''  port: 0  MySQL Community Server - GPL.
-2026-12-01T06:39:20.303416Z 55 [System] [MY-013172] [Server] Received SHUTDOWN from user root. Shutting down mysqld (Version: 8.0.43).
-2026-12-01T06:39:20.306397Z 0 [System] [MY-013105] [Server] C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqld.exe: Normal shutdown.
-2026-12-01T06:39:24.348778Z 0 [System] [MY-010910] [Server] C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqld.exe: Shutdown complete (mysqld 8.0.43)  MySQL Community Server - GPL.
+2026-12-01T08:21:10.774153Z 0 [System] [MY-010116] [Server] C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqld.exe (mysqld 8.0.43) starting as process 52292
+2026-12-01T08:21:10.807175Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-12-01T08:21:11.718424Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-12-01T08:21:12.111507Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2026-12-01T08:21:12.114289Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2026-12-01T08:21:12.175166Z 0 [System] [MY-010931] [Server] C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqld.exe: ready for connections. Version: '8.0.43'  socket: ''  port: 0  MySQL Community Server - GPL.
+2026-12-01T08:22:09.194170Z 65 [System] [MY-013172] [Server] Received SHUTDOWN from user root. Shutting down mysqld (Version: 8.0.43).
+2026-12-01T08:22:09.196156Z 0 [System] [MY-013105] [Server] C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqld.exe: Normal shutdown.
+2026-12-01T08:22:12.023853Z 0 [System] [MY-010910] [Server] C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqld.exe: Shutdown complete (mysqld 8.0.43)  MySQL Community Server - GPL.

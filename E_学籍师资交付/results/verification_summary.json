@@ -1,9 +1,12 @@
 {
   "mysql_version": "C:\\Program Files\\MySQL\\MySQL Server 8.0\\bin\\mysqld.exe  Ver 8.0.43 for Win64 on x86_64 (MySQL Community Server - GPL)",
-  "date": "2026-12-01 14:39:24 +08:00",
+  "date": "2026-12-01 16:22:12 +08:00",
   "isolated_networking": "Windows shared memory; TCP disabled",
   "successful": true,
-  "d_directory_present": false,
+  "d_directory_present": true,
+  "d_test_verified": true,
+  "complete_package_verified": true,
+  "package_manifest_sha256": "40EAA7421BFE7BDEEDB43479AA0D6E38F35E2C2A20DAF5CD93F422B6D34DDF1D",
   "other_members_reverified": true,
   "optimization_requested": true,
   "steps": [
@@ -154,6 +157,24 @@
     {
       "suite": "E-integrated",
       "script": "04_exam_room_seed.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "E-integrated",
+      "script": "05_thesis_eval_ddl.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "E-integrated",
+      "script": "05_thesis_eval_seed.sql",
       "exit_code": 0,
       "pass_rows": 0,
       "expected_pass": -1,
@@ -404,6 +425,78 @@
       "stderr": ""
     },
     {
+      "suite": "D-test",
+      "script": "reset_test_database.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "D-test",
+      "script": "01_base_ddl.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "D-test",
+      "script": "01_base_seed.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "D-test",
+      "script": "02_course_ddl.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "D-test",
+      "script": "02_course_seed.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "D-test",
+      "script": "05_thesis_eval_ddl.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "D-test",
+      "script": "05_thesis_eval_seed.sql",
+      "exit_code": 0,
+      "pass_rows": 0,
+      "expected_pass": -1,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "suite": "D-test",
+      "script": "05_thesis_eval_test.sql",
+      "exit_code": 0,
+      "pass_rows": 48,
+      "expected_pass": 48,
+      "ok": true,
+      "stderr": ""
+    },
+    {
       "suite": "package",
       "script": "reset_test_database.sql",
       "exit_code": 0,
@@ -414,7 +507,7 @@
     },
     {
       "suite": "package",
-      "script": "00_import_available_with_07.sql",
+      "script": "00_import_all.sql",
       "exit_code": 0,
       "pass_rows": 0,
       "expected_pass": -1,
@@ -425,8 +518,8 @@
       "suite": "package",
       "script": "probe_package.sql",
       "exit_code": 0,
-      "pass_rows": 1,
-      "expected_pass": 1,
+      "pass_rows": 2,
+      "expected_pass": 2,
       "ok": true,
       "stderr": ""
     }
