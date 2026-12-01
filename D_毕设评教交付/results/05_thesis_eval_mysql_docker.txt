@@ -1,0 +1,338 @@
+[2026-12-01 14:42:26 CST (+0800)] edu_system | Thesis and evaluation | Docker verification
+Upstream: https://github.com/Yanagi42/edu-db-design
+Upstream commit: 995b0d65dc01c851dc1715bf6803e4dcee490b18
+Docker server: 29.6.1
+Image: mirror.gcr.io/library/mysql@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b | linux/arm64 | sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b
+
+SQL input SHA-256 (filenames in execution order)
+d3cfb6e7c30257289bece98a94a3b0a0a1096f2847b9b21428233d3d802fdbfa 01_base_ddl.sql
+67b4b85430f83735c22aedee25a11d580c7f49a44b1251ccc79cbf09fe83e7b9 01_base_seed.sql
+4b3483d1f99bccac77562cac1ca424016f937606c97b881ad710476295ef68ca 02_course_ddl.sql
+facbf9155a9d1cb66429a3bfb6428630db6cd720ba1f56913523e24f970b28c9 02_course_seed.sql
+0585dc3a2e22512ef86728b01bd7b926e6e7d9591a15ef7c90039746c5701781 05_thesis_eval_ddl.sql
+24e2ac49f5e462ae52781bb306a2e8c891d33576f49eab1ecb3e704490fa0f86 05_thesis_eval_seed.sql
+75b66e9dd3741c6cb573b2bbfda455f04abf93525bf0259a9b247e782609a516 05_thesis_eval_test.sql
+
+[2026-12-01 14:42:26 CST (+0800)] Starting edu-thesis-eval-1796107346-71950 (isolated network, no published ports)
+11ad67f1a7653a49d3532c898a86b8122cdbea69f7fbd9c996d9daa777055b60
+
+[2026-12-01 14:42:35 CST (+0800)] Container startup log
+2026-12-01 14:42:27+08:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.0.46-1.el9 started.
+2026-12-01 14:42:27+08:00 [Note] [Entrypoint]: Switching to dedicated user 'mysql'
+2026-12-01 14:42:27+08:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.0.46-1.el9 started.
+2026-12-01 14:42:27+08:00 [Note] [Entrypoint]: Initializing database files
+2026-12-01T06:42:27.548112Z 0 [Warning] [MY-011068] [Server] The syntax '--skip-host-cache' is deprecated and will be removed in a future release. Please use SET GLOBAL host_cache_size=0 instead.
+2026-12-01T06:42:27.548204Z 0 [System] [MY-013169] [Server] /usr/sbin/mysqld (mysqld 8.0.46) initializing of server in progress as process 86
+2026-12-01T06:42:27.554432Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-12-01T06:42:27.764742Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-12-01T06:42:28.302415Z 6 [Warning] [MY-010453] [Server] root@localhost is created with an empty password ! Please consider switching off the --initialize-insecure option.
+2026-12-01 14:42:30+08:00 [Note] [Entrypoint]: Database files initialized
+2026-12-01 14:42:30+08:00 [Note] [Entrypoint]: Starting temporary server
+2026-12-01T06:42:30.840715Z 0 [Warning] [MY-011068] [Server] The syntax '--skip-host-cache' is deprecated and will be removed in a future release. Please use SET GLOBAL host_cache_size=0 instead.
+2026-12-01T06:42:30.842204Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 8.0.46) starting as process 142
+2026-12-01T06:42:30.852269Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-12-01T06:42:30.975031Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-12-01T06:42:31.082797Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2026-12-01T06:42:31.082824Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2026-12-01T06:42:31.084214Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.
+2026-12-01T06:42:31.092232Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Socket: /var/run/mysqld/mysqlx.sock
+2026-12-01T06:42:31.092296Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.0.46'  socket: '/var/run/mysqld/mysqld.sock'  port: 0  MySQL Community Server - GPL.
+2026-12-01 14:42:31+08:00 [Note] [Entrypoint]: Temporary server started.
+'/var/lib/mysql/mysql.sock' -> '/var/run/mysqld/mysqld.sock'
+Warning: Unable to load '/usr/share/zoneinfo/iso3166.tab' as time zone. Skipping it.
+Warning: Unable to load '/usr/share/zoneinfo/leap-seconds.list' as time zone. Skipping it.
+Warning: Unable to load '/usr/share/zoneinfo/leapseconds' as time zone. Skipping it.
+Warning: Unable to load '/usr/share/zoneinfo/tzdata.zi' as time zone. Skipping it.
+Warning: Unable to load '/usr/share/zoneinfo/zone.tab' as time zone. Skipping it.
+Warning: Unable to load '/usr/share/zoneinfo/zone1970.tab' as time zone. Skipping it.
+
+2026-12-01 14:42:32+08:00 [Note] [Entrypoint]: Stopping temporary server
+2026-12-01T06:42:32.197883Z 10 [System] [MY-013172] [Server] Received SHUTDOWN from user root. Shutting down mysqld (Version: 8.0.46).
+2026-12-01T06:42:33.732490Z 0 [System] [MY-010910] [Server] /usr/sbin/mysqld: Shutdown complete (mysqld 8.0.46)  MySQL Community Server - GPL.
+2026-12-01 14:42:34+08:00 [Note] [Entrypoint]: Temporary server stopped
+
+2026-12-01 14:42:34+08:00 [Note] [Entrypoint]: MySQL init process done. Ready for start up.
+
+2026-12-01T06:42:34.406838Z 0 [Warning] [MY-011068] [Server] The syntax '--skip-host-cache' is deprecated and will be removed in a future release. Please use SET GLOBAL host_cache_size=0 instead.
+2026-12-01T06:42:34.408067Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 8.0.46) starting as process 1
+2026-12-01T06:42:34.412541Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-12-01T06:42:34.520801Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-12-01T06:42:34.615923Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2026-12-01T06:42:34.615953Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2026-12-01T06:42:34.617213Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.
+2026-12-01T06:42:34.625136Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '::' port: 33060, socket: /var/run/mysqld/mysqlx.sock
+2026-12-01T06:42:34.625221Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.0.46'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL.
+
+[2026-12-01 14:42:35 CST (+0800)] MySQL version and configuration
+mysql_version	operating_system	architecture	sql_mode	time_zone
+8.0.46	Linux	aarch64	ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION	+08:00
+edu_system_before_import
+0
+
+[2026-12-01 14:42:35 CST (+0800)] START 01_base_ddl.sql
+Warning (Code 1681): Integer display width is deprecated and will be removed in a future release.
+Warning (Code 1681): Integer display width is deprecated and will be removed in a future release.
+Warning (Code 1681): Integer display width is deprecated and will be removed in a future release.
+[2026-12-01 14:42:35 CST (+0800)] OK 01_base_ddl.sql (exit 0)
+
+[2026-12-01 14:42:35 CST (+0800)] START 01_base_seed.sql
+Warning (Code 1287): 'VALUES function' is deprecated and will be removed in a future release. Please use an alias (INSERT INTO ... VALUES (...) AS alias) and replace VALUES(col) in the ON DUPLICATE KEY UPDATE clause with alias.col instead
+Warning (Code 1287): 'VALUES function' is deprecated and will be removed in a future release. Please use an alias (INSERT INTO ... VALUES (...) AS alias) and replace VALUES(col) in the ON DUPLICATE KEY UPDATE clause with alias.col instead
+Warning (Code 1287): 'VALUES function' is deprecated and will be removed in a future release. Please use an alias (INSERT INTO ... VALUES (...) AS alias) and replace VALUES(col) in the ON DUPLICATE KEY UPDATE clause with alias.col instead
+Warning (Code 1287): 'VALUES function' is deprecated and will be removed in a future release. Please use an alias (INSERT INTO ... VALUES (...) AS alias) and replace VALUES(col) in the ON DUPLICATE KEY UPDATE clause with alias.col instead
+Warning (Code 1287): 'VALUES function' is deprecated and will be removed in a future release. Please use an alias (INSERT INTO ... VALUES (...) AS alias) and replace VALUES(col) in the ON DUPLICATE KEY UPDATE clause with alias.col instead
+Warning (Code 1287): 'VALUES function' is deprecated and will be removed in a future release. Please use an alias (INSERT INTO ... VALUES (...) AS alias) and replace VALUES(col) in the ON DUPLICATE KEY UPDATE clause with alias.col instead
+Warning (Code 1287): 'VALUES function' is deprecated and will be removed in a future release. Please use an alias (INSERT INTO ... VALUES (...) AS alias) and replace VALUES(col) in the ON DUPLICATE KEY UPDATE clause with alias.col instead
+Warning (Code 1287): 'VALUES function' is deprecated and will be removed in a future release. Please use an alias (INSERT INTO ... VALUES (...) AS alias) and replace VALUES(col) in the ON DUPLICATE KEY UPDATE clause with alias.col instead
+Warning (Code 1287): 'VALUES function' is deprecated and will be removed in a future release. Please use an alias (INSERT INTO ... VALUES (...) AS alias) and replace VALUES(col) in the ON DUPLICATE KEY UPDATE clause with alias.col instead
+Warning (Code 1287): 'VALUES function' is deprecated and will be removed in a future release. Please use an alias (INSERT INTO ... VALUES (...) AS alias) and replace VALUES(col) in the ON DUPLICATE KEY UPDATE clause with alias.col instead
+Warning (Code 1287): 'VALUES function' is deprecated and will be removed in a future release. Please use an alias (INSERT INTO ... VALUES (...) AS alias) and replace VALUES(col) in the ON DUPLICATE KEY UPDATE clause with alias.col instead
+Warning (Code 1287): 'VALUES function' is deprecated and will be removed in a future release. Please use an alias (INSERT INTO ... VALUES (...) AS alias) and replace VALUES(col) in the ON DUPLICATE KEY UPDATE clause with alias.col instead
+Warning (Code 1287): 'VALUES function' is deprecated and will be removed in a future release. Please use an alias (INSERT INTO ... VALUES (...) AS alias) and replace VALUES(col) in the ON DUPLICATE KEY UPDATE clause with alias.col instead
+Warning (Code 1287): 'VALUES function' is deprecated and will be removed in a future release. Please use an alias (INSERT INTO ... VALUES (...) AS alias) and replace VALUES(col) in the ON DUPLICATE KEY UPDATE clause with alias.col instead
+Warning (Code 1287): 'VALUES function' is deprecated and will be removed in a future release. Please use an alias (INSERT INTO ... VALUES (...) AS alias) and replace VALUES(col) in the ON DUPLICATE KEY UPDATE clause with alias.col instead
+Warning (Code 1287): 'VALUES function' is deprecated and will be removed in a future release. Please use an alias (INSERT INTO ... VALUES (...) AS alias) and replace VALUES(col) in the ON DUPLICATE KEY UPDATE clause with alias.col instead
+Warning (Code 1287): 'VALUES function' is deprecated and will be removed in a future release. Please use an alias (INSERT INTO ... VALUES (...) AS alias) and replace VALUES(col) in the ON DUPLICATE KEY UPDATE clause with alias.col instead
+Warning (Code 1287): 'VALUES function' is deprecated and will be removed in a future release. Please use an alias (INSERT INTO ... VALUES (...) AS alias) and replace VALUES(col) in the ON DUPLICATE KEY UPDATE clause with alias.col instead
+Note (Code 1305): PROCEDURE edu_system.sp_seed_base_students does not exist
+Warning (Code 1681): Integer display width is deprecated and will be removed in a future release.
+table_name	row_count
+term	3
+college	4
+major	5
+admin_class	8
+teacher	18
+classroom	16
+student	80
+[2026-12-01 14:42:35 CST (+0800)] OK 01_base_seed.sql (exit 0)
+
+[2026-12-01 14:42:35 CST (+0800)] START 02_course_ddl.sql
+Warning (Code 1681): Integer display width is deprecated and will be removed in a future release.
+Note (Code 1305): FUNCTION edu_system.fn_time_overlap does not exist
+Note (Code 1360): Trigger does not exist
+Note (Code 1360): Trigger does not exist
+Note (Code 1360): Trigger does not exist
+Note (Code 1360): Trigger does not exist
+Note (Code 1360): Trigger does not exist
+Note (Code 1360): Trigger does not exist
+Warning (Code 1681): Integer display width is deprecated and will be removed in a future release.
+Warning (Code 1681): Integer display width is deprecated and will be removed in a future release.
+Warning (Code 1681): Integer display width is deprecated and will be removed in a future release.
+Warning (Code 1681): Integer display width is deprecated and will be removed in a future release.
+Note (Code 1360): Trigger does not exist
+Note (Code 1360): Trigger does not exist
+Note (Code 1360): Trigger does not exist
+Note (Code 1360): Trigger does not exist
+Note (Code 1360): Trigger does not exist
+Note (Code 1305): PROCEDURE edu_system.sp_assign_schedule does not exist
+Note (Code 1305): PROCEDURE edu_system.sp_enroll_student does not exist
+Note (Code 1305): PROCEDURE edu_system.sp_drop_student does not exist
+Note (Code 1305): PROCEDURE edu_system.sp_submit_schedule_change does not exist
+Note (Code 1305): PROCEDURE edu_system.sp_approve_schedule_change does not exist
+[2026-12-01 14:42:36 CST (+0800)] OK 02_course_ddl.sql (exit 0)
+
+[2026-12-01 14:42:36 CST (+0800)] START 02_course_seed.sql
+Warning (Code 1287): 'VALUES function' is deprecated and will be removed in a future release. Please use an alias (INSERT INTO ... VALUES (...) AS alias) and replace VALUES(col) in the ON DUPLICATE KEY UPDATE clause with alias.col instead
+Warning (Code 1287): 'VALUES function' is deprecated and will be removed in a future release. Please use an alias (INSERT INTO ... VALUES (...) AS alias) and replace VALUES(col) in the ON DUPLICATE KEY UPDATE clause with alias.col instead
+Warning (Code 1287): 'VALUES function' is deprecated and will be removed in a future release. Please use an alias (INSERT INTO ... VALUES (...) AS alias) and replace VALUES(col) in the ON DUPLICATE KEY UPDATE clause with alias.col instead
+Warning (Code 1287): 'VALUES function' is deprecated and will be removed in a future release. Please use an alias (INSERT INTO ... VALUES (...) AS alias) and replace VALUES(col) in the ON DUPLICATE KEY UPDATE clause with alias.col instead
+Warning (Code 1287): 'VALUES function' is deprecated and will be removed in a future release. Please use an alias (INSERT INTO ... VALUES (...) AS alias) and replace VALUES(col) in the ON DUPLICATE KEY UPDATE clause with alias.col instead
+Warning (Code 1287): 'VALUES function' is deprecated and will be removed in a future release. Please use an alias (INSERT INTO ... VALUES (...) AS alias) and replace VALUES(col) in the ON DUPLICATE KEY UPDATE clause with alias.col instead
+Warning (Code 1287): 'VALUES function' is deprecated and will be removed in a future release. Please use an alias (INSERT INTO ... VALUES (...) AS alias) and replace VALUES(col) in the ON DUPLICATE KEY UPDATE clause with alias.col instead
+Warning (Code 1287): 'VALUES function' is deprecated and will be removed in a future release. Please use an alias (INSERT INTO ... VALUES (...) AS alias) and replace VALUES(col) in the ON DUPLICATE KEY UPDATE clause with alias.col instead
+offering_id	term_id	course_name	capacity	denorm_enrolled_count	actual_enrolled_count	is_consistent
+O001	2025-1	程序设计基础	60	10	10	1
+O002	2025-2	数据结构	60	10	10	1
+O003	2025-2	数据库系统原理	60	10	10	1
+O004	2025-2	操作系统	60	10	10	1
+O005	2025-2	通信原理	60	5	5	1
+O006	2025-2	机器学习基础	60	6	6	1
+O007	2026-1	数据库系统原理	60	10	10	1
+O008	2026-1	操作系统	60	10	10	1
+O009	2026-1	计算机网络	60	10	10	1
+O010	2026-1	分布式系统导论	40	6	6	1
+O011	2026-1	云原生与微服务架构	3	3	3	1
+O012	2026-1	大数据存储与计算	50	0	0	1
+O013	2026-1	现代移动通信技术	50	5	5	1
+O014	2026-1	大语言模型原理与应用	60	6	6	1
+O015	2026-1	信息系统分析与设计	60	7	7	1
+O016	2026-1	互联网产品设计与创新	80	5	5	1
+O017	2026-1	科技论文写作与学术规范	60	3	3	1
+O018	2026-1	数据库系统原理	60	5	5	1
+[2026-12-01 14:42:36 CST (+0800)] OK 02_course_seed.sql (exit 0)
+
+[2026-12-01 14:42:36 CST (+0800)] START 05_thesis_eval_ddl.sql
+Warning (Code 1681): Integer display width is deprecated and will be removed in a future release.
+Warning (Code 1681): Integer display width is deprecated and will be removed in a future release.
+[2026-12-01 14:42:36 CST (+0800)] OK 05_thesis_eval_ddl.sql (exit 0)
+
+[2026-12-01 14:42:36 CST (+0800)] START 05_thesis_eval_seed.sql
+[2026-12-01 14:42:36 CST (+0800)] OK 05_thesis_eval_seed.sql (exit 0)
+
+[2026-12-01 14:42:36 CST (+0800)] START 05_thesis_eval_test.sql
+test_case	result
+种子基线：22 人已定题、8 人未定题、12 位教师有样本	PASS
+Note (Code 1265): Data truncated for column 'score_raw' at row 1
+Note (Code 1265): Data truncated for column 'score_raw' at row 1
+Note (Code 1265): Data truncated for column 'score_raw' at row 1
+test_case	result
+Test 1 教师出题保存待审核记录	PASS
+test_case	result	actual_error	actual_message
+Test 1 同届中文重题拦截	PASS	1644	同届中英文题目不可重复，限选专业也不可重复
+test_case	result	actual_error	actual_message
+Test 1 同届英文重题拦截	PASS	1644	同届中英文题目不可重复，限选专业也不可重复
+test_case	result	actual_error	actual_message
+Test 1 可报上限低于限选人数	PASS	3819	Check constraint 'ck_te_topic_quota' is violated.
+test_case	result	actual_error	actual_message
+Test 1 跨学院专业配置失败后回滚课题	PASS	1644	限选专业不存在或不属于限选学院
+test_case	result
+Test 1 失败出题没有残留	PASS
+topic_id	graduation_year	title_zh	title_en	teacher_id	status	seat_limit	application_limit	allowed_majors
+15	2027	校园数据质量巡检平台	Campus Data Quality Monitoring	T001	已发布	1	2	MAJ01,MAJ02
+test_case	result	actual_error	actual_message
+Test 2 非毕业年级拦截	PASS	1644	学生不是本届在读毕业年级
+test_case	result	actual_error	actual_message
+Test 2 同学院其他专业也受限选约束	PASS	1644	学生不符合课题限选学院或专业
+test_case	result	actual_error	actual_message
+Test 2 超过可报上限拦截	PASS	1644	课题已达到可报学生上限
+test_case	result	actual_error	actual_message
+Test 2 其他教师不能代确认	PASS	1644	申请状态、第一导师或确认决定无效
+test_case	result	actual_error	actual_message
+Test 2 课题满员后第二个确认被拒绝	PASS	1644	课题尚未发布或指导名额已满
+test_case	result	actual_error	actual_message
+Test 2 已选中学生再次申请被拒绝	PASS	1644	学生本届已有选定课题
+test_case	result	actual_error	actual_message
+Test 2 自动失效的申请不能再次确认	PASS	1644	申请状态、第一导师或确认决定无效
+test_case	result
+Test 2 唯一已选中记录、同届申请失效、课题满员及导师拒绝	PASS
+student_id	selection_id	title_zh	teacher_id	status	applied_at	confirmed_at
+S009	23	校园数据质量巡检平台	T001	已选中	2026-12-01 14:42:36.912236	2026-12-01 14:42:36.915924
+S009	24	校园信息发布链路可靠性分析	T002	已失效	2026-12-01 14:42:36.913350	NULL
+S010	25	校园数据质量巡检平台	T001	未选中	2026-12-01 14:42:36.914278	NULL
+test_case	result
+Test 3 未定题名单共 7 人，包含被拒绝的 S010	PASS
+enrollment_grade	graduation_year	student_id	student_name	college_id	college_name	major_id	major_name	admin_class_id	class_name
+2023	2027	S010	吴明远	COL01	计算机学院	MAJ01	计算机科学与技术	CLS01	计科2023-1班
+2023	2027	S029	胡浩宇	COL01	计算机学院	MAJ02	软件工程	CLS03	软工2023-1班
+2023	2027	S030	朱梦瑶	COL01	计算机学院	MAJ02	软件工程	CLS03	软工2023-1班
+2023	2027	S047	高浩宇	COL02	信息与通信工程学院	MAJ03	通信工程	CLS05	通信2023-1班
+2023	2027	S048	林梦瑶	COL02	信息与通信工程学院	MAJ03	通信工程	CLS05	通信2023-1班
+2023	2027	S049	张宇轩	COL02	信息与通信工程学院	MAJ03	通信工程	CLS05	通信2023-1班
+2023	2027	S050	王嘉豪	COL02	信息与通信工程学院	MAJ03	通信工程	CLS05	通信2023-1班
+test_case	result	actual_error	actual_message
+Test 4 缺少定稿论文或查重通过记录时禁止评定成绩	PASS	1644	须上传定稿论文并通过查重后才能录入成绩
+test_case	result
+Test 4 五位优秀学生，包含 90.00 且排除 89.99	PASS
+graduation_year	student_id	student_name	college_id	college_name	major_id	major_name	topic_id	title_zh	title_en	teacher_id	teacher_name	final_score	score_comment	scored_at
+2027	S001	张宇轩	COL01	计算机学院	MAJ01	计算机科学与技术	1	面向校园的图书流通分析平台	Campus Library Circulation Analytics	T001	王建国	96.00	系统完整，实验与论证充分	2026-12-01 14:42:36.557396
+2027	S041	周浩宇	COL02	信息与通信工程学院	MAJ03	通信工程	9	移动网络覆盖质量可视化	Mobile Network Coverage Visualization	T008	周立新	95.00	系统完整，实验与论证充分	2026-12-01 14:42:36.691691
+2027	S003	李欣怡	COL01	计算机学院	MAJ01	计算机科学与技术	2	实验室预约与设备台账系统	Laboratory Booking and Equipment Registry	T002	李明华	93.50	系统完整，实验与论证充分	2026-12-01 14:42:36.583758
+2027	S021	陈欣怡	COL01	计算机学院	MAJ02	软件工程	5	课程小组协作看板	Course Team Collaboration Board	T005	赵静怡	92.00	系统完整，实验与论证充分	2026-12-01 14:42:36.632840
+2027	S005	陈浩宇	COL01	计算机学院	MAJ01	计算机科学与技术	3	低延迟日志检索服务	Low-Latency Log Retrieval Service	T003	张志远	90.00	系统完整，实验与论证充分	2026-12-01 14:42:36.599829
+test_case	result	actual_error	actual_message
+Test 5 截止时间等于开始时间被拒绝	PASS	3819	Check constraint 'ck_te_eval_task_window' is violated.
+test_case	result	actual_error	actual_message
+Test 5 权重和为 95% 时禁止发布	PASS	1644	发布前评教指标权重之和必须为 100%
+test_case	result
+Test 5 权重错误回滚发布信息	PASS
+test_case	result	actual_error	actual_message
+Test 5 已发布指标不可改写	PASS	1644	仅草稿任务允许维护评教指标
+test_case	result
+Test 5 两题权重合计 100%，有效状态为未开始	PASS
+task_id	term_id	task_name	start_time	end_time	status	publisher_ref	item_no	category	prompt	max_score	weight_pct
+2	2026-1	评教发布验收任务	2026-12-08 14:42:36.922780	2026-12-15 14:42:36.922780	未开始	OFFICE-EVAL	1	教学准备	课程材料是否准备充分	10.00	45.000
+2	2026-1	评教发布验收任务	2026-12-08 14:42:36.922780	2026-12-15 14:42:36.922780	未开始	OFFICE-EVAL	2	教学反馈	教师反馈是否及时	20.00	55.000
+test_case	result
+Test 6 合讲样本 S019、S020 尚未提交	PASS
+test_case	result
+Test 6 S019 两份评教均保存完整且加权分正确	PASS
+test_case	result	actual_error	actual_message
+Test 6 未选课学生拦截	PASS	1644	学生未有效选修该教学班
+test_case	result	actual_error	actual_message
+Test 6 已退课学生拦截	PASS	1644	学生未有效选修该教学班
+test_case	result	actual_error	actual_message
+Test 6 非本班教师拦截	PASS	1644	被评教师非本班任课教师
+test_case	result	actual_error	actual_message
+Test 6 重复评分拦截	PASS	1644	同一学生不可重复评价本任务本教学班的同一教师
+test_case	result	actual_error	actual_message
+Test 6 分值越界拦截	PASS	1644	缺少评教指标或指标分值超出允许范围
+test_case	result	actual_error	actual_message
+Test 6 漏评指标拦截	PASS	1644	每个评教指标须且只能评分一次
+test_case	result	actual_error	actual_message
+Test 6 未开始的评教任务拦截	PASS	1644	当前不在已发布任务的评教开放时段
+test_case	result	actual_error	actual_message
+Test 6 跨学期教学班拦截	PASS	1644	教学班与评教任务学期不一致
+test_case	result
+Test 6 时间窗结束后状态自动为已结束	PASS
+test_case	result	actual_error	actual_message
+Test 6 超出截止时间拦截	PASS	1644	当前不在已发布任务的评教开放时段
+task_id	student_id	offering_id	teacher_id	item_no	prompt	score	total_score
+1	S019	O007	T001	1	目标明确，重点安排合理	9.80	98.0000
+1	S019	O007	T001	2	讲解清晰，能用实例解释知识	19.60	98.0000
+1	S019	O007	T001	3	反馈及时，能帮助纠正理解偏差	4.90	98.0000
+1	S019	O007	T002	1	目标明确，重点安排合理	8.60	87.4000
+1	S019	O007	T002	2	讲解清晰，能用实例解释知识	17.60	87.4000
+1	S019	O007	T002	3	反馈及时，能帮助纠正理解偏差	4.40	87.4000
+test_case	result	actual_error	actual_message
+回滚：先写合法的 T001，再因 T002 超分终止	PASS	1644	缺少评教指标或指标分值超出允许范围
+test_case	result
+回滚：S020 无评教主记录，任务表头和明细总量均保持原值	PASS
+submissions_before	submissions_after	details_before	details_after	s020_submissions
+73	73	219	219	0
+test_case	result
+Test 7 T001 指标均为 9 个样本和 90% 参评率	PASS
+test_case	result
+Test 7 匿名视图字段与建议输出脱敏	PASS
+term_id	task_id	offering_id	course_id	course_name	teacher_id	item_no	category	prompt	max_score	weight_pct	avg_item_score	item_samples	eligible_count	participation_pct	offering_avg_score
+2026-1	1	O007	C003	数据库系统原理	T001	1	教学组织	目标明确，重点安排合理	10.00	30.000	9.62	9	10	90.00	94.40
+2026-1	1	O007	C003	数据库系统原理	T001	2	教学效果	讲解清晰，能用实例解释知识	20.00	45.000	18.53	9	10	90.00	94.40
+2026-1	1	O007	C003	数据库系统原理	T001	3	学习支持	反馈及时，能帮助纠正理解偏差	5.00	25.000	4.77	9	10	90.00	94.40
+course_name	offering_id	suggestion
+数据库系统原理	O007	建议增加聚簇索引与普通索引的实验对照。
+数据库系统原理	O007	建议提供更多索引执行计划的对照示例。
+test_case	result
+Test 8 T001 学期样本数与原始评教一致且排名已计算	PASS
+Note (Code 1265): Data truncated for column 'score_raw' at row 1
+Note (Code 1265): Data truncated for column 'score_raw' at row 1
+Note (Code 1265): Data truncated for column 'score_raw' at row 1
+Note (Code 1265): Data truncated for column 'score_raw' at row 1
+Note (Code 1265): Data truncated for column 'score_raw' at row 1
+course_id	course_name	avg_score	sample_count	eligible_count	participation_pct	college_rank	college_course_count	college_rank_pct	school_rank	school_course_count	school_rank_pct
+C003	数据库系统原理	94.40	9	10	90.00	2	9	22.22	2	15	13.33
+C006	分布式系统导论	95.95	4	6	66.67	1	9	11.11	1	15	6.67
+teacher_id	teacher_name	avg_score	sample_count	eligible_count	participation_pct	college_rank	college_teacher_count	college_rank_pct	school_rank	school_teacher_count	school_rank_pct
+T001	王建国	94.88	13	16	81.25	1	6	16.67	1	12	8.33
+test_case	result
+Test 9 后 10% 为 T017、T016，分母为 12 位参评教师	PASS
+Note (Code 1265): Data truncated for column 'score_raw' at row 1
+Note (Code 1265): Data truncated for column 'score_raw' at row 1
+Note (Code 1265): Data truncated for column 'score_raw' at row 1
+Note (Code 1265): Data truncated for column 'score_raw' at row 1
+Note (Code 1265): Data truncated for column 'score_raw' at row 1
+Note (Code 1265): Data truncated for column 'score_raw' at row 1
+teacher_id	teacher_name	college_name	avg_score	sample_count	participation_pct	school_teacher_count	school_rank	school_rank_pct	bottom_rank	bottom_rank_pct
+T017	何雪梅	经济管理学院	69.20	4	80.00	12	12	100.00	1	8.33
+T016	郭宏伟	经济管理学院	72.95	5	71.43	12	11	91.67	2	16.67
+test_case	result	actual_error	actual_message
+生命周期：无前置材料时禁止提交中期报告	PASS	1644	前置毕设材料尚未通过
+test_case	result	actual_error	actual_message
+生命周期：已上传定稿但查重待审核时禁止录成绩	PASS	1644	须上传定稿论文并通过查重后才能录入成绩
+test_case	result	actual_error	actual_message
+生命周期：导师初审前禁止题目终审	PASS	1644	题目变更审批节点或导师无效
+test_case	result
+生命周期：导师初审通过后课题标题保持原值	PASS
+test_case	result
+生命周期：终审后新标题已生效，双语旧标题快照仍存在	PASS
+test_case	result	actual_error	actual_message
+生命周期：新课题尚未经新导师审核时禁止终审	PASS	1644	导师变更审批节点或导师无效
+test_case	result
+生命周期：导师变更更新唯一指导关系，释放旧名额并保留旧材料	PASS
+change_id	old_selection_id	new_selection_id	old_teacher_id	new_teacher_id	advisor_status	new_topic_status	office_status
+1	23	26	T001	T002	已通过	已通过	已通过
+[2026-12-01 14:42:42 CST (+0800)] OK 05_thesis_eval_test.sql (exit 0)
+
+Assertions from 05_thesis_eval_test.sql
+PASS: 48 | FAIL: 0
+
+[2026-12-01 14:42:43 CST (+0800)] Temporary container stopped and removed
+[2026-12-01 14:42:43 CST (+0800)] Run exit code: 0
